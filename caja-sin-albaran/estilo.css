@@ -212,7 +212,7 @@ body.con-tuto .panel{position:relative;z-index:46}
 .ra-mover{position:absolute;z-index:4;left:62px;bottom:12px;padding:0 14px;font-size:14px;background:#fffffff2}
 .pregunta .ra-mover{display:none}
 /* Menú: pantalla completa y salir */
-.barra{position:relative;z-index:30}
+.barra{position:relative;z-index:6}
 .salir .tres{font-style:normal;margin-left:4px;font-weight:800}
 .menu{position:absolute;right:4px;top:calc(100% + 6px);display:grid;min-width:220px;padding:6px;border-radius:var(--r2);background:#fffffff7;box-shadow:0 18px 40px -16px #2e236399;transform-origin:top right;animation:abreMenu .22s var(--suave)}
 .menu[hidden]{display:none}
