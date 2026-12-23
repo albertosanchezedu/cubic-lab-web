@@ -232,3 +232,16 @@ body.con-tuto .panel{position:relative;z-index:46}
 /* Botón de pantalla completa: solo icono */
 .icono-pc{width:44px;padding:0!important;display:grid;place-items:center}
 .icono-pc svg{width:20px;height:20px;fill:none;stroke:var(--oscuro);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Ronda «tocar la pantalla» */
+.barra{min-height:52px}
+.ra-escanea .mesa{left:16px;right:16px;bottom:10px;height:6px;border:0;border-radius:6px;background:#ffffffb3;transform:none}
+.ra-escanea .movil{animation:barre 5s ease-in-out infinite}
+@keyframes barre{0%,100%{transform:translateX(-22px) rotate(-5deg)}50%{transform:translateX(22px) rotate(5deg)}}
+.ra-mover{left:12px}
+.ra-sigue{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border-radius:var(--rp);background:#1c1830b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:650;font-size:13.5px;white-space:nowrap;pointer-events:none;animation:sube .45s var(--suave)}
+.ra-mover:not([hidden])~.ra-sigue,.ra-sigue{max-width:calc(100% - 24px)}
+.ra-sigue span{width:14px;height:14px;border-radius:50%;background:#fff;animation:late 1.4s ease-in-out infinite}
+.ra-guia{top:62px;display:grid;justify-items:center;gap:8px;width:max-content;max-width:calc(100% - 28px)}
+.ra-guia p{margin:0;padding:9px 16px;border-radius:var(--rp);background:#1c1830b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:650;font-size:14px;text-align:center}
+.ra-sigue{bottom:68px}
+.pregunta .ra-sigue{bottom:122px}

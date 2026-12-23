@@ -9,7 +9,7 @@
 <title>Cubic Lab · La caja sin albarán</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my0mokgo">
+<link rel="stylesheet" href="estilo.css?v=my0pj06e">
 </head>
 <body>
 <div class="fondo"></div>
@@ -28,16 +28,17 @@
       <div class="etiqueta" id="etiqueta-mini" hidden></div>
       <button class="voz" id="voz" aria-pressed="true"><span class="switch"><i></i></span>Voz</button>
     </div>
-    <div class="ra-guia" id="ra-guia" hidden><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
+    <div class="ra-guia" id="ra-guia" hidden><p id="ra-guia-txt"></p><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
+    <p class="ra-sigue" id="ra-sigue" hidden><span></span>Toca la pantalla para seguir con Dualito</p>
     <button class="btn ra-cerrar" id="ra-cerrar" hidden aria-label="Cerrar la cámara">✕</button>
     <button class="btn ra-mover" id="ra-mover" hidden>✥ Mover</button>
     <p class="ra-aviso" id="ra-aviso" aria-live="polite" hidden></p>
-    <div class="ra-escanea" id="ra-escanea" hidden><div class="ra-escanea__dibujo"><span class="mesa"></span><span class="movil"><i></i></span></div><p id="ra-escanea-txt">Mueve el móvil despacio<br>sobre la mesa</p></div>
+    <div class="ra-escanea" id="ra-escanea" hidden><div class="ra-escanea__dibujo"><span class="mesa"></span><span class="movil"><i></i></span></div><p id="ra-escanea-txt">Apunta a la mesa</p></div>
     <div class="ra-flecha" id="ra-flecha" hidden><span>➜</span><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#fff"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></div>
     <div class="alb-mini" id="alb-mini" hidden><span class="cara"><img id="alb-mini-img" alt=""></span><p id="alb-mini-txt"></p></div>
     <button class="btn oscuro sig-ra" id="sig-ra" hidden>Siguiente →</button>
     <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p></div>
-    <div class="ra-toca" id="ra-toca" hidden><span></span>Toca el círculo para poner a Dualito</div>
+    <div class="ra-toca" id="ra-toca" hidden><span></span>Toca la pantalla para poner a Dualito</div>
     <div class="velo" id="velo" hidden><p><b>Habla Alberto</b> ↓</p><div class="etiqueta etiqueta--grande" id="etiqueta" hidden></div></div>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
   </main>
@@ -77,6 +78,6 @@
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my0mokgo"></script>
+<script src="app.js?v=my0pj06e"></script>
 </body>
 </html>
