@@ -151,3 +151,4 @@ body.con-tuto .panel{position:relative;z-index:46}
 .creditos__tema{color:var(--muted);font-size:13px!important}.creditos__tema:before{content:"✦ ";color:var(--morado)}
 .creditos__legal{margin:16px 0 0!important;font-size:9px!important;line-height:1.4;color:var(--muted)}.creditos__legal a{font-weight:600!important}
 .escritorio .portada .pie{display:none}
+.ico-portada{margin:0 0 14px;animation:entraBot 1s var(--suave) .1s both}
