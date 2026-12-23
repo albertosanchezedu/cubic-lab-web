@@ -9,7 +9,7 @@
 <title>Cubic Lab · La caja sin albarán</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my0k3e7d">
+<link rel="stylesheet" href="estilo.css?v=my0k7hbe">
 </head>
 <body>
 <div class="fondo"></div>
@@ -54,16 +54,24 @@
     <h1 class="titulo" id="titulo" aria-label="Cubic Lab">Cubic Lab</h1>
     <p class="tema">La caja sin albarán</p>
     <button class="btn" id="ini">Entrar</button>
-    <div class="en-movil" id="en-movil" hidden><div class="qr" id="qr-port"></div><p><b>Ábrelo en el móvil</b>Escanea el código con la cámara del móvil.</p></div>
+    <div class="en-movil" id="en-movil" hidden><div class="qr" id="qr-port"><span class="qr__ico"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#f4ede1"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></span></div><p><b>Ábrelo en el móvil</b>Escanea el código con la cámara del móvil.</p></div>
   </div>
   <footer class="pie">Cubic Lab · © Alberto Sánchez Cabanillas<br>Todos los derechos reservados</footer>
 </section>
+<button type="button" class="ayuda" id="ayuda" aria-label="Información" aria-expanded="false" aria-controls="creditos">?</button>
+<div class="creditos" id="creditos" role="dialog" aria-label="Información" hidden>
+  <span class="creditos__ico"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#f4ede1"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></span>
+  <p class="creditos__titulo">Cubic Lab</p>
+  <p class="creditos__tema">La caja sin albarán</p>
+  <p class="creditos__autor">Creado por <a href="https://albertoideando.com/" target="_blank" rel="noopener">Alberto Sánchez Cabanillas</a><br>Docente de Comercio y Marketing</p>
+  <p class="creditos__legal">© El concepto Cubic Lab es propiedad de Alberto Sánchez Cabanillas, quien guarda todos los derechos reservados.<br>Este Cubic Lab de «La caja sin albarán» tiene licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: puedes usarlo en tu aula citando al autor y sin fines comerciales.</p>
+</div>
 <section class="aviso" id="aviso" hidden>
   <small>Cubic Lab</small>
   <h2>Ábrelo en el móvil, en vertical</h2>
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my0k3e7d"></script>
+<script src="app.js?v=my0k7hbe"></script>
 </body>
 </html>
