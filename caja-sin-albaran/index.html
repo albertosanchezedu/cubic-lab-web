@@ -6,13 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2e2363">
-<title>Cubic Lab · Dualito y la caja sin albarán</title>
+<title>Cubic Lab · La caja sin albarán</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my0izwpa">
+<link rel="stylesheet" href="estilo.css?v=my0j9eov">
 </head>
 <body>
 <div class="fondo"></div>
+<div class="todo" id="todo">
 <div class="raiz">
   <header class="barra cristal">
     <span class="marca">Cubic Lab</span>
@@ -20,40 +21,39 @@
     <button class="btn salir" id="salir">Salir</button>
   </header>
   <main class="camara" id="cam">
+    <video id="ra-video" playsinline muted autoplay hidden></video>
+    <div class="ra-lienzo" id="ra-lienzo"></div>
     <div class="bot" id="bot"></div>
     <p class="dice" id="dice" style="margin:0" aria-live="polite" hidden></p>
     <div class="mandos">
-      <div class="etiqueta" id="etiqueta" hidden></div>
-      <button class="voz" id="voz" aria-pressed="true">Voz</button>
+      <div class="etiqueta" id="etiqueta-mini" hidden></div>
+      <button class="voz" id="voz" aria-pressed="true"><span class="switch"><i></i></span>Voz</button>
     </div>
+    <div class="ra-guia" id="ra-guia" hidden><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
+    <button class="btn ra-cerrar" id="ra-cerrar" hidden>Cerrar la cámara</button>
+    <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p></div>
+    <div class="velo" id="velo" hidden><p><b>Ahora habla Alberto</b>Míralo abajo ↓</p><div class="etiqueta etiqueta--grande" id="etiqueta" hidden></div></div>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
   </main>
-  <aside class="panel cristal">
+  <aside class="panel cristal" id="panel">
     <figure class="fig" style="margin:0"><img id="alb" alt="Alberto"></figure>
     <div class="boc"><p class="quien">Alberto</p><p id="txt" aria-live="polite"></p></div>
     <div class="pasos">
       <button class="btn" id="atras" aria-label="Atrás">←</button>
       <button class="btn oscuro" id="sig"></button>
-      <button class="btn" id="rep" aria-label="Repetir lo que dice Dualito">↻</button>
+      <button class="btn" id="rep" aria-label="Repetir">↻</button>
     </div>
   </aside>
+</div>
 </div>
 <section class="portada" id="port">
   <small>La clase, en tres dimensiones</small>
   <h1>Cubic Lab</h1>
-  <h2 id="tema"><svg class="ico-dualito" viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#f4ede1"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg><span>Dualito y la caja sin albarán</span></h2>
+  <h2 id="tema"><svg class="ico-dualito" viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#f4ede1"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg><span>La caja sin albarán</span></h2>
   <button class="btn" id="ini">Entrar</button>
   <p>Usaremos la cámara del móvil. No se graba ni se envía nada.</p>
   <i class="chispa" style="left:40%;top:5%"></i><i class="chispa" style="left:60%;top:31%"></i><i class="chispa" style="left:17%;top:39%"></i><i class="chispa" style="left:72%;top:61%"></i><i class="chispa" style="left:77%;top:7%"></i>
   <footer class="pie">Cubic Lab · © Alberto Sánchez Cabanillas<br>Todos los derechos reservados</footer>
-</section>
-<section class="ra" id="ra" hidden aria-label="Cámara">
-  <video id="ra-video" playsinline muted autoplay hidden></video>
-  <div class="ra-lienzo" id="ra-lienzo"></div>
-  <p class="dice" id="ra-dice" aria-live="polite" hidden></p>
-  <div class="ra-arriba cristal"><p id="ra-txt" aria-live="polite"></p><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
-  <button class="btn ra-cerrar" id="ra-cerrar">Cerrar la cámara</button>
-  <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p><div class="etiqueta etiqueta--grande" id="ra-etiqueta"></div></div>
 </section>
 <section class="aviso" id="aviso" hidden>
   <small>Cubic Lab</small>
@@ -61,6 +61,6 @@
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my0izwpa"></script>
+<script src="app.js?v=my0j9eov"></script>
 </body>
 </html>
