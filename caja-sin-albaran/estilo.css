@@ -82,7 +82,6 @@
 .tuto__foco--ve:after{animation:halo 2.4s ease-out both}@keyframes halo{30%{opacity:1}to{opacity:.55}}
 body.con-tuto .panel{position:relative;z-index:46}
 .mandos{z-index:6}.velo .etiqueta{font-size:17px}
-<<<<<<< HEAD
 
 /* Bocadillo de Alberto de alto fijo, como en los demás labs: si el texto no cabe, se parte en mensajes (1 / 2) */
 .panel{grid-template-rows:112px auto!important}
@@ -101,5 +100,3 @@ body.con-tuto .panel{position:relative;z-index:46}
 .ra-toca span{width:18px;height:18px;border-radius:50%;border:3px solid var(--morado);animation:late 1.4s ease-in-out infinite}@keyframes late{50%{transform:scale(1.25);opacity:.6}}
 /* Notch del iPhone (lo da env) y cámara perforada de los Galaxy: a pantalla completa o con la cámara, mínimo 52 px arriba */
 .completa .raiz,.xr .raiz{padding-top:max(52px,calc(env(safe-area-inset-top,0px) + 10px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
-=======
->>>>>>> ba142498388abe3c8544cdd86687388463325245
