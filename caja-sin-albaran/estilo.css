@@ -153,8 +153,8 @@ body.con-tuto .panel{position:relative;z-index:46}
 .escritorio .portada .pie{display:none}
 .ico-portada{margin:0 0 14px;animation:entraBot 1s var(--suave) .1s both}
 /* Icono de la portada: blanco como las letras y con los ojos vivos (miran a los lados, arriba y parpadean) */
-.ico-portada .mirada{animation:mirada 7s ease-in-out 2.2s infinite}
-@keyframes mirada{0%,12%{transform:none}18%,30%{transform:translateX(-2.6px)}36%,48%{transform:translateX(2.6px)}54%,64%{transform:translate(1.2px,-2.4px)}70%,100%{transform:none}}
+.ico-portada .mirada{animation:mirada 6s ease-in-out .5s infinite}
+@keyframes mirada{0%{transform:none}6%,22%{transform:translateX(-2.6px)}36%,48%{transform:translateX(2.6px)}54%,64%{transform:translate(1.2px,-2.4px)}70%,100%{transform:none}}
 /* Ordenador: «Ábrelo en el móvil» en una tarjeta ancha, texto arriba y QR grande (decidido por los jueces) */
 .en-movil{flex-direction:column;gap:16px;width:min(520px,90vw);padding:20px;text-align:center}
 .en-movil p{order:-1;max-width:none;font-size:18px}.en-movil b{font-size:24px}
@@ -163,3 +163,29 @@ body.con-tuto .panel{position:relative;z-index:46}
 .escritorio .creditos.cierra{animation:cierraCred .2s ease-in both}@keyframes cierraCred{to{opacity:0;transform:scale(.94) translateY(6px)}}
 /* «Voz» siempre arriba a la derecha */
 .mandos .voz{margin-left:auto}
+
+/* Mientras habla Alberto el cuadro queda apagado (decidido por los jueces): oscuro, gris y con un aviso discreto */
+.velo{background:#15112acc;-webkit-backdrop-filter:blur(6px) grayscale(1);backdrop-filter:blur(6px) grayscale(1);gap:14px}
+.velo p{box-shadow:none;background:none;padding:0;font-size:13px;font-weight:500;color:#ffffffb3;letter-spacing:.02em}.velo p b{display:inline;font:inherit;color:inherit;margin:0}
+.xr .velo{background:#15112ae6}
+.habla-alberto .voz{opacity:.75}
+/* Sin botón de repetir: atrás y siguiente */
+.pasos{grid-template-columns:44px 1fr}
+/* Con Dualito en escena, la cámara ocupa todo y Alberto se recoge; vuelve cuando le toca hablar */
+.raiz{transition:gap .5s var(--suave)}
+.panel{max-height:260px;transition:max-height .55s var(--suave),opacity .35s,transform .55s var(--suave),padding .55s var(--suave),margin .55s var(--suave),filter .35s}
+.grande .raiz{gap:0}
+.grande .panel{max-height:0;opacity:0;transform:translateY(40px);padding-top:0;padding-bottom:0;margin-top:0;overflow:hidden;pointer-events:none}
+.alb-mini{position:absolute;z-index:5;left:10px;right:10px;bottom:70px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:var(--r2);background:#fffffff2;box-shadow:0 12px 30px -12px #2e236380;animation:sube .45s var(--suave)}
+.alb-mini img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#efeaf8;flex:none}
+.alb-mini p{margin:0;font-size:13px;line-height:1.35;font-weight:520}
+.sig-ra{position:absolute;z-index:5;right:10px;bottom:12px;padding:0 20px;min-width:140px}
+.pregunta .sig-ra{bottom:auto;top:58px}
+.ra-cerrar{left:10px;transform:none;width:44px;padding:0;font-size:16px}
+.pregunta .ra-cerrar{display:none}
+.ra-toca{bottom:132px}
+.pregunta .alb-mini{bottom:auto;top:58px}.pregunta .sig-ra{top:auto;bottom:118px}
+.ra-toca{bottom:140px}
+.alb-mini .cara{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#efeaf8;flex:none;position:relative}
+.alb-mini .cara img{position:absolute;left:50%;top:3px;width:auto;height:240%;border-radius:0;transform:translateX(-50%);object-fit:contain;background:none}
+.pregunta .alb-mini{top:84px}

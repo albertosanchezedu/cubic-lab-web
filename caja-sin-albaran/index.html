@@ -9,7 +9,7 @@
 <title>Cubic Lab · La caja sin albarán</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my0kzhn5">
+<link rel="stylesheet" href="estilo.css?v=my0l96em">
 </head>
 <body>
 <div class="fondo"></div>
@@ -29,10 +29,12 @@
       <button class="voz" id="voz" aria-pressed="true"><span class="switch"><i></i></span>Voz</button>
     </div>
     <div class="ra-guia" id="ra-guia" hidden><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
-    <button class="btn ra-cerrar" id="ra-cerrar" hidden>Cerrar la cámara</button>
+    <button class="btn ra-cerrar" id="ra-cerrar" hidden aria-label="Cerrar la cámara">✕</button>
+    <div class="alb-mini" id="alb-mini" hidden><span class="cara"><img id="alb-mini-img" alt=""></span><p id="alb-mini-txt"></p></div>
+    <button class="btn oscuro sig-ra" id="sig-ra" hidden>Siguiente →</button>
     <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p></div>
     <div class="ra-toca" id="ra-toca" hidden><span></span>Toca el círculo para poner a Dualito</div>
-    <div class="velo" id="velo" hidden><p><b>Ahora habla Alberto</b>Míralo abajo ↓</p><div class="etiqueta etiqueta--grande" id="etiqueta" hidden></div></div>
+    <div class="velo" id="velo" hidden><p><b>Habla Alberto</b> ↓</p><div class="etiqueta etiqueta--grande" id="etiqueta" hidden></div></div>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
   </main>
   <aside class="panel cristal" id="panel">
@@ -41,7 +43,6 @@
     <div class="pasos">
       <button class="btn" id="atras" aria-label="Atrás">←</button>
       <button class="btn oscuro" id="sig"></button>
-      <button class="btn" id="rep" aria-label="Repetir">↻</button>
     </div>
   </aside>
 </div>
@@ -72,6 +73,6 @@
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my0kzhn5"></script>
+<script src="app.js?v=my0l96em"></script>
 </body>
 </html>
