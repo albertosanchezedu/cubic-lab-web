@@ -16,7 +16,7 @@
 .dice{position:absolute;z-index:3;left:14px;bottom:calc(100% - 128px);max-width:min(66%,250px);padding:10px 14px;border-radius:var(--r2);background:#fff;box-shadow:0 12px 30px -12px #2e236380;font-weight:550;font-size:16px;line-height:1.3;transform-origin:80% 100%;animation:sale .45s var(--suave)}.dice:after{content:"";position:absolute;right:34px;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}@keyframes sale{from{opacity:0;transform:scale(.8)}}
 .resp{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;padding:8px;border-radius:var(--r2);background:#fffffff2;box-shadow:inset 0 0 0 2px var(--morado),0 12px 30px -12px #2e236380;animation:sube .45s var(--suave)}@keyframes sube{from{opacity:0;transform:translateY(14px)}}.resp p{margin:0 0 6px;text-align:center;font:800 11.5px/1.2 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--morado)}.fila{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.op{min-height:48px;padding:6px;border-radius:16px;background:#f3effc;box-shadow:inset 0 0 0 1.5px #cdbdf0;font-weight:650;font-size:13px;line-height:1.2}.op.no{background:#fbe0d8;box-shadow:inset 0 0 0 1.5px #eeb3a0}.op.si{background:#4f7350;box-shadow:none;color:#fff}.op:disabled:not(.si){opacity:.5}
 /* panel */
-.panel{display:grid;grid-template-columns:88px 1fr;grid-template-rows:minmax(100px,auto) auto;grid-template-areas:"fig boc" "fig pasos";gap:8px;padding:8px 8px 10px;border-radius:var(--r2)}.fig{grid-area:fig;position:relative;overflow:hidden;border-radius:0 0 0 12px;-webkit-mask:linear-gradient(#000 calc(100% - 10px),transparent);mask:linear-gradient(#000 calc(100% - 10px),transparent)}.fig img{position:absolute;left:50%;bottom:-88px;height:232px;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #2e236333)}
+.panel{display:grid;grid-template-columns:88px 1fr;grid-template-rows:112px auto;grid-template-areas:"fig boc" "fig pasos";gap:8px;padding:8px 8px 10px;border-radius:var(--r2)}.fig{grid-area:fig;position:relative;overflow:hidden;border-radius:0 0 0 12px;-webkit-mask:linear-gradient(#000 calc(100% - 10px),transparent);mask:linear-gradient(#000 calc(100% - 10px),transparent)}.fig img{position:absolute;left:50%;top:12px;height:150%;transform:translateX(-50%)}
 .boc{grid-area:boc;position:relative;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;border-radius:var(--r2);background:#fff;box-shadow:var(--sombra),inset 0 0 0 1px var(--line)}.boc:before{content:"";position:absolute;left:-8px;top:26px;border:8px solid transparent;border-right-color:#fff;border-left:0}.quien{margin:0 0 3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--morado)}.boc p+p{margin:0;font-size:15px;font-weight:500;line-height:1.35}
 .pasos{grid-area:pasos;display:grid;grid-template-columns:44px 1fr 44px;gap:8px}.pasos .btn{padding:0}
 /* portada */
@@ -34,3 +34,28 @@
 .portada .chispa{position:absolute;width:10px;height:10px;background:#fff;opacity:.7;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:brilla 3.2s ease-in-out infinite}.portada .chispa:nth-of-type(2n){animation-delay:1.4s;transform:scale(.7)}@keyframes brilla{50%{opacity:.25}}
 .portada .pie{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));font-size:11px;line-height:1.35;color:#ffffff73}
 .portada h2:before{content:none}.portada h2{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.ico-dualito{width:38px;height:30px;flex:none;filter:drop-shadow(0 0 6px #3f86f280) drop-shadow(0 0 8px #f2701c55)}
+
+/* Panel: Alberto como en los demás labs (sin cortarle la cabeza ni los hombros) */
+.fig{border-radius:0 0 0 calc(var(--r2) - 8px)}
+.boc{min-height:0;overflow:auto}
+/* La etiqueta (pista) que se consigue con la cámara */
+.etiqueta{padding:7px 10px;border-radius:10px;background:#fff8e8;box-shadow:inset 0 0 0 1.5px #d3a26d,0 8px 20px -10px #2e236380;font:600 11.5px/1.35 var(--texto);color:#5a3d1e;max-width:62%}
+.etiqueta b{display:block;font:800 10px/1.2 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:#a87a4a;margin-bottom:2px}
+.etiqueta--grande{max-width:none;padding:14px 18px;font-size:16px;border-radius:16px}.etiqueta--grande b{font-size:12px}
+.bot{top:64px}
+/* Pantalla de la cámara: ocupa todo; arriba lo que hay que hacer, abajo cerrar */
+.ra{position:fixed;inset:0;z-index:25;background:#1c1830;touch-action:none}
+.ra video,.ra-lienzo,.ra-lienzo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ra .dice{position:absolute;bottom:auto}
+.ra-arriba{position:absolute;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));padding:12px 16px;border-radius:var(--r2);text-align:center}
+.ra-arriba p{margin:0;font-weight:600;font-size:15px;line-height:1.35}
+.ra-carga{display:block;height:6px;margin:8px auto 0;max-width:180px;border-radius:9px;background:var(--line);overflow:hidden}.ra-carga i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--morado),var(--orange))}
+.ra-cerrar{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:0 22px;background:#fffffff2}
+.ra-premio{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#2e2363cc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:sale .45s var(--suave)}
+.ra-premio p{margin:0;font:700 26px/1.1 var(--titulo);color:#fff}
+/* «¿Lo vemos en grande?» al entrar, como en los demás labs */
+.pc{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:24px;background:#1b1438a6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pc div{width:min(320px,100%);display:grid;gap:10px;text-align:center}
+.pc p{margin:0 0 8px;font:700 26px/1.15 var(--titulo);color:#fff;max-width:none}
+.pc .si{padding:16px 20px;font-size:17px;background:#fff;color:var(--oscuro)}
+.pc .no{border:0;background:none;padding:10px;font:500 13.5px var(--texto);color:#ffffff99;text-decoration:underline;text-underline-offset:3px;min-height:44px}
