@@ -132,3 +132,8 @@ body.con-tuto .panel{position:relative;z-index:46}
 .ico-portada .ojo{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s 2s infinite}
 @keyframes flotaIco{50%{transform:translateY(-6px)}}
 @keyframes parpadea{0%,94%,to{transform:none}97%{transform:scaleY(.1)}}
+/* Ordenador: en lugar de «Entrar», el QR para abrirlo en el móvil */
+.en-movil{display:flex;align-items:center;gap:18px;padding:14px 22px 14px 14px;border-radius:var(--r2);background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff26;text-align:left;animation-delay:1.25s}
+.en-movil .qr{padding:10px;border-radius:14px;background:#fff}.en-movil .qr img{display:block;width:132px;height:132px;image-rendering:pixelated}
+.en-movil p{margin:0;max-width:22ch;color:#ffffffc7;font-size:15px;line-height:1.4}.en-movil b{display:block;font:700 21px/1.2 var(--titulo);color:#fff;margin-bottom:4px}
+.portada .ante{white-space:nowrap;max-width:none}
