@@ -134,6 +134,20 @@ body.con-tuto .panel{position:relative;z-index:46}
 @keyframes parpadea{0%,94%,to{transform:none}97%{transform:scaleY(.1)}}
 /* Ordenador: en lugar de «Entrar», el QR para abrirlo en el móvil */
 .en-movil{display:flex;align-items:center;gap:18px;padding:14px 22px 14px 14px;border-radius:var(--r2);background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff26;text-align:left;animation-delay:1.25s}
-.en-movil .qr{padding:10px;border-radius:14px;background:#fff}.en-movil .qr img{display:block;width:132px;height:132px;image-rendering:pixelated}
+.en-movil .qr{padding:10px;border-radius:14px;background:#fff}.en-movil .qr canvas{display:block;width:132px;height:132px;image-rendering:pixelated}
 .en-movil p{margin:0;max-width:22ch;color:#ffffffc7;font-size:15px;line-height:1.4}.en-movil b{display:block;font:700 21px/1.2 var(--titulo);color:#fff;margin-bottom:4px}
 .portada .ante{white-space:nowrap;max-width:none}
+/* QR con el icono de Dualito en el centro */
+.en-movil .qr{position:relative}.qr__ico{position:absolute;left:50%;top:50%;width:40px;height:34px;margin:-17px 0 0 -20px;padding:3px;border-radius:12px;background:#fff}.qr__ico svg{display:block;width:100%;height:100%}
+/* «?» y créditos: solo en el ordenador, abajo a la derecha (como en los demás labs) */
+.ayuda,.creditos{display:none}
+.escritorio .ayuda{display:block;position:fixed;z-index:25;right:20px;bottom:14px;width:34px;height:34px;border-radius:50%;font-weight:700;font-size:15px;background:#fff;color:var(--text);box-shadow:inset 0 0 0 1px var(--line),var(--sombra)}
+.escritorio .ayuda[aria-expanded=true]{background:var(--text);color:#fff}
+.escritorio .creditos:not([hidden]){display:block;position:fixed;z-index:25;right:14px;bottom:56px;width:min(310px,calc(100% - 28px));text-align:center;padding:22px 20px 18px;border-radius:var(--r2);background:#fff;box-shadow:0 24px 60px -12px #1b143866,0 2px 8px #1b143826,inset 0 0 0 1px var(--line);transform-origin:bottom right;animation:abreCred .25s var(--suave) both}
+@keyframes abreCred{from{opacity:0;transform:scale(.92) translateY(6px)}}
+.creditos p{margin:0 0 14px;font-size:13.5px}.creditos a{color:var(--oscuro);font-weight:650}
+.creditos__ico svg{display:block;width:44px;height:35px;margin:0 auto 8px}
+.creditos__titulo{margin-bottom:4px!important;font:700 20px/1.2 var(--titulo)!important;letter-spacing:-.5px;color:var(--oscuro)}
+.creditos__tema{color:var(--muted);font-size:13px!important}.creditos__tema:before{content:"✦ ";color:var(--morado)}
+.creditos__legal{margin:16px 0 0!important;font-size:9px!important;line-height:1.4;color:var(--muted)}.creditos__legal a{font-weight:600!important}
+.escritorio .portada .pie{display:none}
