@@ -9,7 +9,7 @@
 <title>Cubic Lab · Dualito y la caja sin albarán</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=my0izwpa">
 </head>
 <body>
 <div class="fondo"></div>
@@ -21,13 +21,11 @@
   </header>
   <main class="camara" id="cam">
     <div class="bot" id="bot"></div>
-    <div class="guia"><i></i><i></i><i></i><i></i></div>
     <p class="dice" id="dice" style="margin:0" aria-live="polite" hidden></p>
     <div class="mandos">
-      <div class="seg" role="group" aria-label="Dónde está el cartel"><button aria-pressed="true" data-sitio="pared">Pared</button><button aria-pressed="false" data-sitio="mesa">Mesa</button></div>
+      <div class="etiqueta" id="etiqueta" hidden></div>
       <button class="voz" id="voz" aria-pressed="true">Voz</button>
     </div>
-    <button class="btn sincartel" id="sincartel" hidden>Ver sin cartel</button>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
   </main>
   <aside class="panel cristal">
@@ -49,12 +47,20 @@
   <i class="chispa" style="left:40%;top:5%"></i><i class="chispa" style="left:60%;top:31%"></i><i class="chispa" style="left:17%;top:39%"></i><i class="chispa" style="left:72%;top:61%"></i><i class="chispa" style="left:77%;top:7%"></i>
   <footer class="pie">Cubic Lab · © Alberto Sánchez Cabanillas<br>Todos los derechos reservados</footer>
 </section>
+<section class="ra" id="ra" hidden aria-label="Cámara">
+  <video id="ra-video" playsinline muted autoplay hidden></video>
+  <div class="ra-lienzo" id="ra-lienzo"></div>
+  <p class="dice" id="ra-dice" aria-live="polite" hidden></p>
+  <div class="ra-arriba cristal"><p id="ra-txt" aria-live="polite"></p><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
+  <button class="btn ra-cerrar" id="ra-cerrar">Cerrar la cámara</button>
+  <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p><div class="etiqueta etiqueta--grande" id="ra-etiqueta"></div></div>
+</section>
 <section class="aviso" id="aviso" hidden>
   <small>Cubic Lab</small>
   <h2>Ábrelo en el móvil, en vertical</h2>
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=my0izwpa"></script>
 </body>
 </html>
