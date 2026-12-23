@@ -161,3 +161,5 @@ body.con-tuto .panel{position:relative;z-index:46}
 .en-movil .qr{padding:14px;border-radius:18px}.en-movil .qr canvas{width:min(228px,28vh);height:min(228px,28vh)}
 /* «?»: se abre y se cierra con animación */
 .escritorio .creditos.cierra{animation:cierraCred .2s ease-in both}@keyframes cierraCred{to{opacity:0;transform:scale(.94) translateY(6px)}}
+/* «Voz» siempre arriba a la derecha */
+.mandos .voz{margin-left:auto}
