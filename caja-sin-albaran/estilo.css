@@ -127,3 +127,8 @@ body.con-tuto .panel{position:relative;z-index:46}
 .pc .txt{margin:-4px 0 8px;color:#ffffffcc;font-size:15px;line-height:1.4}
 @media(max-width:600px){.portada .ante{font-size:2.9vw;letter-spacing:.14em;white-space:nowrap}}
 .dualito-portada{margin-bottom:-4px}
+/* Icono de Dualito encima del título: entra, flota y parpadea */
+.ico-portada{width:74px;height:59px;margin:16px 0 10px;overflow:visible;filter:drop-shadow(0 0 14px #3f86f270) drop-shadow(0 0 18px #f2701c4d);animation:entraBot 1s var(--suave) .3s both,flotaIco 4s ease-in-out 1.3s infinite}
+.ico-portada .ojo{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s 2s infinite}
+@keyframes flotaIco{50%{transform:translateY(-6px)}}
+@keyframes parpadea{0%,94%,to{transform:none}97%{transform:scaleY(.1)}}
