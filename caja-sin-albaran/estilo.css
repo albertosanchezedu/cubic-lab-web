@@ -21,7 +21,7 @@
 .pasos{grid-area:pasos;display:grid;grid-template-columns:44px 1fr 44px;gap:8px}.pasos .btn{padding:0}
 /* portada */
 .portada{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(70% 45% at 10% 0,#9b7fe8,transparent 75%),radial-gradient(45% 30% at 100% 0,#ef8a3c80,transparent 75%),radial-gradient(70% 40% at 95% 100%,#a07be0,transparent 75%),var(--oscuro);transition:opacity .5s,visibility .5s}.portada.fuera{opacity:0;visibility:hidden}.portada small{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d9ccff}.portada h1{margin:8px 0 6px;font:800 62px/1 var(--titulo);letter-spacing:-.045em}.portada h2{margin:0 0 30px;font:650 21px/1.2 var(--titulo);color:#e3d8fa}.portada h2:before{content:"✦ ";color:var(--orange)}.portada .btn{padding:16px 42px;font-size:17px;background:#fff;color:var(--oscuro);box-shadow:0 0 0 3px var(--oscuro),0 0 0 6px #ad94e6,0 18px 44px -12px #000c}.portada p{margin:30px 0 0;font-size:14px;color:#d9ccff;max-width:26ch}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-height:640px){.dice{font-size:15px;padding:8px 12px}.panel{grid-template-rows:minmax(84px,auto) auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-height:640px){.dice{font-size:15px;padding:8px 12px}}
 /* RA: lo que añade la cámara de verdad a la interfaz */
 .camara>video{z-index:-2}.camara>canvas{z-index:1;pointer-events:none}.camara>div:not([class]){display:none}
 .bot{z-index:1}.bot canvas{display:block;touch-action:none}
@@ -37,7 +37,7 @@
 
 /* Panel: Alberto como en los demás labs (sin cortarle la cabeza ni los hombros) */
 .fig{border-radius:0 0 0 calc(var(--r2) - 8px)}
-.boc{min-height:0;overflow:auto}
+.boc{min-height:0;overflow:hidden}
 /* La etiqueta (pista) que se consigue con la cámara */
 .etiqueta{padding:7px 10px;border-radius:10px;background:#fff8e8;box-shadow:inset 0 0 0 1.5px #d3a26d,0 8px 20px -10px #2e236380;font:600 11.5px/1.35 var(--texto);color:#5a3d1e;max-width:62%}
 .etiqueta b{display:block;font:800 10px/1.2 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:#a87a4a;margin-bottom:2px}
@@ -82,3 +82,24 @@
 .tuto__foco--ve:after{animation:halo 2.4s ease-out both}@keyframes halo{30%{opacity:1}to{opacity:.55}}
 body.con-tuto .panel{position:relative;z-index:46}
 .mandos{z-index:6}.velo .etiqueta{font-size:17px}
+<<<<<<< HEAD
+
+/* Bocadillo de Alberto de alto fijo, como en los demás labs: si el texto no cabe, se parte en mensajes (1 / 2) */
+.panel{grid-template-rows:112px auto!important}
+.boc{padding:8px 11px}.quien{font-size:10.5px;margin-bottom:2px}.boc p+p{font-size:13px;line-height:1.38;font-weight:520;text-wrap:pretty;transition:opacity .22s,transform .3s var(--suave),filter .22s}
+.boc--mide{justify-content:flex-start!important}.boc--mide p+p{transition:none}.boc--partido{padding-bottom:22px;cursor:pointer}
+.boc p.cambia{opacity:0;transform:translateY(4px);filter:blur(2px)}
+.mas{position:absolute;right:12px;bottom:7px;font:700 11px/1 var(--texto);color:var(--morado);letter-spacing:.04em}
+/* Dualito solo existe con la cámara: antes, el cuadro espera */
+.dice.fijo{left:50%!important;top:72px!important;bottom:auto!important;transform:translateX(-50%)}
+.xr .velo{background:#ebe6f7e6}
+/* Pista conseguida: un aviso arriba, sin tapar a Dualito */
+.ra-premio{inset:auto;left:50%;top:60px;transform:translateX(-50%);padding:10px 18px;border-radius:var(--rp);background:var(--oscuro);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 30px -10px #2e2363aa;animation:sale .45s var(--suave)}
+.ra-premio p{font-size:18px;white-space:nowrap}
+/* «Toca el círculo»: aparece en cuanto el móvil encuentra la mesa */
+.ra-toca{position:absolute;z-index:4;left:50%;bottom:70px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:var(--rp);background:#fffffff2;box-shadow:0 12px 30px -12px #2e236380;font-weight:700;font-size:14px;white-space:nowrap;animation:sube .45s var(--suave)}
+.ra-toca span{width:18px;height:18px;border-radius:50%;border:3px solid var(--morado);animation:late 1.4s ease-in-out infinite}@keyframes late{50%{transform:scale(1.25);opacity:.6}}
+/* Notch del iPhone (lo da env) y cámara perforada de los Galaxy: a pantalla completa o con la cámara, mínimo 52 px arriba */
+.completa .raiz,.xr .raiz{padding-top:max(52px,calc(env(safe-area-inset-top,0px) + 10px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+=======
+>>>>>>> ba142498388abe3c8544cdd86687388463325245
