@@ -226,3 +226,6 @@ body.con-tuto .panel{position:relative;z-index:46}
 .ra-flecha span:before{content:"";position:absolute;inset:0}
 .ra-flecha span{justify-items:end;padding-right:2px}
 .ra-flecha svg{width:28px;position:relative}
+/* Como en organización: «¿Lo vemos en grande?», botón principal y «Seguir en pequeño» discreto */
+.pc .pregunta-pc{margin:18px 0 4px;font:700 20px/1.2 var(--titulo);color:#fff;letter-spacing:-.01em}
+.pc .no2{background:none!important;box-shadow:none!important;color:#ffffffb3;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:0}
