@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Sin la barra final, el navegador busca los archivos en la carpeta de arriba: se la ponemos */ if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2e2363">
+<title>Cubic Lab · La ruta de los códigos</title>
+<link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=my0qa5sk">
+</head>
+<body>
+<div class="fondo"></div>
+<div class="todo" id="todo">
+<div class="raiz">
+  <header class="barra cristal">
+    <span class="marca">Cubic Lab</span>
+    <span class="donde"><span id="n"></span><span class="pista"><i id="pr"></i></span></span>
+    <button class="btn salir icono-pc" id="salir" aria-label="Pantalla completa"></button>
+  </header>
+  <main class="camara" id="cam">
+    <video id="ra-video" playsinline muted autoplay hidden></video>
+    <div class="ra-lienzo" id="ra-lienzo"></div>
+    <p class="dice" id="dice" style="margin:0" aria-live="polite" hidden></p>
+    <div class="mandos">
+      <div class="etiqueta" id="etiqueta-mini" hidden></div>
+      <button class="voz" id="voz" aria-pressed="true"><span class="switch"><i></i></span>Voz</button>
+    </div>
+    <div class="ra-guia" id="ra-guia" hidden><p id="ra-guia-txt"></p><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
+    <p class="ra-sigue" id="ra-sigue" hidden><span></span>Toca la pantalla para seguir con Dualito</p>
+    <button class="btn ra-cerrar" id="ra-cerrar" hidden aria-label="Cerrar la cámara">✕</button>
+    <button class="btn ra-mover" id="ra-mover" hidden>✥ Mover</button>
+    <p class="ra-aviso" id="ra-aviso" aria-live="polite" hidden></p>
+    <div class="ra-escanea" id="ra-escanea" hidden><div class="ra-escanea__dibujo"><span class="mesa"></span><span class="movil"><i></i></span></div><p id="ra-escanea-txt">Apunta a la mesa</p></div>
+    <div class="ra-flecha" id="ra-flecha" hidden><span>➜</span><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#fff"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></div>
+    <div class="alb-mini" id="alb-mini" hidden><span class="cara"><img id="alb-mini-img" alt=""></span><p id="alb-mini-txt"></p></div>
+    <button class="btn oscuro sig-ra" id="sig-ra" hidden>Siguiente →</button>
+    <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p></div>
+    <div class="ra-toca" id="ra-toca" hidden><span></span>Toca la pantalla para poner a Dualito</div>
+    <div class="velo" id="velo" hidden><p><b>Habla Alberto</b> ↓</p><div class="etiqueta etiqueta--grande" id="etiqueta" hidden></div></div>
+    <div class="ra-qr" id="ra-qr" hidden><div class="ra-qr__marco"><i></i><i></i><i></i><i></i><span class="ra-qr__linea"></span></div><p id="ra-qr-txt"></p></div>
+    <section class="reto" id="reto" hidden><p class="reto__tit" id="reto-tit"></p><p class="reto__txt" id="reto-txt"></p><div class="reto__pistas" id="reto-pistas"></div><div class="reto__fila"><input id="reto-in" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Respuesta"><button class="btn oscuro" id="reto-ok">Comprobar</button></div><p class="reto__estado" id="reto-estado"></p></section>
+    <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
+  </main>
+  <aside class="panel cristal" id="panel">
+    <figure class="fig" style="margin:0"><img id="alb" alt="Alberto"></figure>
+    <div class="boc" id="boc"><p class="quien">Alberto</p><p id="txt" aria-live="polite"></p><span class="mas" id="mas" hidden></span></div>
+    <div class="pasos">
+      <button class="btn" id="atras" aria-label="Atrás">←</button>
+      <button class="btn oscuro" id="sig"></button>
+    </div>
+  </aside>
+</div>
+</div>
+<section class="portada" id="port">
+  <div class="vivo" id="vivo"><i></i><i></i><i></i></div>
+  <div class="portada__caja">
+    <svg class="ico-portada" viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#fff"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><g class="mirada"><rect class="ojo" x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect class="ojo" x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></g></svg>
+    <p class="ante">La clase, en tres dimensiones</p>
+    <h1 class="titulo" id="titulo" aria-label="Cubic Lab">Cubic Lab</h1>
+    <p class="tema">La ruta de los códigos</p>
+    <button class="btn" id="ini">Entrar</button>
+    <div class="en-movil" id="en-movil" hidden><div class="qr" id="qr-port"></div><p><b>Ábrelo en el móvil</b>Escanea el código con la cámara del móvil.</p><div class="profe"><button class="btn" id="probar" hidden>▦ Ver los QR en pantalla</button><a class="btn" id="pegatinas" href="pegatinas.pdf" download hidden>⬇ Pegatinas para imprimir</a></div></div>
+  </div>
+  <footer class="pie">Cubic Lab · © Alberto Sánchez Cabanillas<br>Todos los derechos reservados</footer>
+</section>
+<button type="button" class="ayuda" id="ayuda" aria-label="Información" aria-expanded="false" aria-controls="creditos">?</button>
+<div class="creditos" id="creditos" role="dialog" aria-label="Información" hidden>
+  <span class="creditos__ico"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#f4ede1"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></span>
+  <p class="creditos__titulo">Cubic Lab</p>
+  <p class="creditos__tema">La ruta de los códigos</p>
+  <p class="creditos__autor">Creado por <a href="https://albertoideando.com/" target="_blank" rel="noopener">Alberto Sánchez Cabanillas</a><br>Docente de Comercio y Marketing</p>
+  <p class="creditos__legal">© El concepto Cubic Lab es propiedad de Alberto Sánchez Cabanillas, quien guarda todos los derechos reservados.<br>Este Cubic Lab de «La ruta de los códigos» tiene licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: puedes usarlo en tu aula citando al autor y sin fines comerciales.</p>
+</div>
+<section class="qrs" id="qrs" hidden><div class="qrs__caja"><header><h2>Los QR de la ruta</h2><p>Escanéalos con el móvil desde la pantalla para probar sin imprimir.</p><button class="btn" id="qrs-cerrar" aria-label="Cerrar">✕</button></header><div class="qrs__lista" id="qrs-lista"></div></div></section>
+<section class="aviso" id="aviso" hidden>
+  <small>Cubic Lab</small>
+  <h2>Ábrelo en el móvil, en vertical</h2>
+  <div class="qr" id="qr"></div>
+  <p>Escanea este código con la cámara del móvil.</p>
+</section>
+<script src="app.js?v=my0qa5sk"></script>
+</body>
+</html>
