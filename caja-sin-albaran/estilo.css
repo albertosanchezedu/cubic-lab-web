@@ -229,3 +229,6 @@ body.con-tuto .panel{position:relative;z-index:46}
 /* Como en organización: «¿Lo vemos en grande?», botón principal y «Seguir en pequeño» discreto */
 .pc .pregunta-pc{margin:18px 0 4px;font:700 20px/1.2 var(--titulo);color:#fff;letter-spacing:-.01em}
 .pc .no2{background:none!important;box-shadow:none!important;color:#ffffffb3;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:0}
+/* Botón de pantalla completa: solo icono */
+.icono-pc{width:44px;padding:0!important;display:grid;place-items:center}
+.icono-pc svg{width:20px;height:20px;fill:none;stroke:var(--oscuro);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
