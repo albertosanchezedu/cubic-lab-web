@@ -394,6 +394,3 @@ body.con-tuto .panel{position:relative;z-index:46}
 .jg-rueda__l.gira{animation:sube .2s}
 .jg--hecho .jg-rueda__l{background:#e4efe2;color:#2f5130}.jg--hecho .jg-rueda__b{opacity:.3}
 @media (min-width:600px){.jg-slot b,.jg-pieza b{font-size:20px}.jg-carta{font-size:20px;min-height:110px}.cara{font-size:14px}.cara--a{font-size:19px}.jg-rueda__l{width:54px;height:66px;font-size:34px}.jg-rueda__b{width:54px}}
-/* Cámara dormida durante los retos: fundido suave a oscuro y vuelta */
-#ra-video,#ra-lienzo{transition:opacity .45s var(--suave),filter .45s}
-.dormida #ra-video,.dormida #ra-lienzo{opacity:0;filter:blur(6px)}
