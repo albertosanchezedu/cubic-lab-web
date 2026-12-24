@@ -126,7 +126,7 @@ body.con-tuto .panel{position:relative;z-index:46}
 .portada .linea{margin:2px 0 34px;font:700 26px/1.05 var(--titulo);letter-spacing:-.4px;background:linear-gradient(90deg,#9fd2ff,#fff 50%,#ffb070);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.2s}
 .portada .tema{margin:12px 0 26px;font:600 17px/1.2 var(--titulo);letter-spacing:0;color:#ffffffd9;animation-delay:1.05s}
 html.escritorio .portada .linea{font-size:22px;margin:4px 0 22px}
-html.escritorio .portada .tema{margin:8px 0 14px}
+html.escritorio .portada .tema{margin:8px 0 34px}
 html.escritorio .portada .ico-portada{margin-bottom:16px}
 .portada .tema:before{content:"✦ ";color:#ff9d5c}
 .portada #ini{padding:15px 40px;font-size:17px;background:#fff;color:var(--oscuro);box-shadow:0 14px 44px -12px #000c;animation-delay:1.25s}
@@ -572,3 +572,6 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 @keyframes dedoToca{0%,100%{transform:translateY(0)}40%{transform:translateY(2px) scale(.94)}}
 @keyframes ondaToca{0%,30%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.ra-sigue__dedo,.ra-sigue__onda{animation:none}}
+/* Aire entre «La clase, en tres dimensiones» y Cubic Lab */
+.portada .ante{margin-bottom:12px}
+html.escritorio .portada .ante{margin-bottom:8px}
