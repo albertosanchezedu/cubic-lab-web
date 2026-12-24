@@ -426,3 +426,6 @@ body.con-tuto .panel{position:relative;z-index:46}
 .fotomaton .ra-sigue{bottom:96px}
 .fotomaton .ra-poses{top:auto;bottom:98px}
 .fotomaton .ra-sigue{bottom:auto;top:112px}
+
+/* Truco del profe: solución del reto */
+.reto__sol{margin:.4rem 0 0;padding:.35rem .7rem;border-radius:99px;background:#2e2363;color:#fff;font:600 .85rem/1.3 "Inter Variable",Inter,sans-serif;text-align:center}
