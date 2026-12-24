@@ -575,3 +575,9 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 /* Aire entre «La clase, en tres dimensiones» y Cubic Lab */
 .portada .ante{margin-bottom:12px}
 html.escritorio .portada .ante{margin-bottom:8px}
+/* La pista cogida vuela desde Dualito hasta la pantalla (grande y de frente) */
+.ra-vuela{position:absolute;z-index:7;pointer-events:none;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.9,.25,1.15),opacity .4s;filter:drop-shadow(0 18px 40px #0008)}
+.ra-vuela img{display:block;width:100%;height:auto}
+.ra-vuela.en-pantalla{transform:none!important}
+.ra-vuela.fuera{opacity:0}
+@media (prefers-reduced-motion:reduce){.ra-vuela{transition:opacity .3s}}
