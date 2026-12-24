@@ -486,3 +486,7 @@ body.con-tuto .panel{position:relative;z-index:46}
 .con-camara .dice:after{right:auto;left:var(--cola,70%);margin-left:-10px}
 .dice__t{display:block;animation:dice-texto .3s var(--suave) both}
 @keyframes dice-texto{from{opacity:0;transform:translateY(4px)}}
+
+/* Portada: la misma cara de Dualito que en «Conectando con Dualito» (ojos que miran y parpadean), en pequeño */
+div.ico-portada{position:relative;width:90px;height:63px;margin-bottom:18px;filter:none}
+div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:scale(.6);transform-origin:0 0;box-shadow:0 0 0 10px #fff,0 0 26px 10px #3f86f240,0 0 34px 14px #f2701c30}
