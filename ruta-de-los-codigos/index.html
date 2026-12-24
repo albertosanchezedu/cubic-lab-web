@@ -15,7 +15,7 @@
 <title>Cubic Lab · La ruta de los códigos</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my1jglbp">
+<link rel="stylesheet" href="estilo.css?v=my1joh5j">
 
 </head>
 <body>
@@ -58,8 +58,8 @@
       <p class="reto__txt" id="reto-txt"></p>
       <div id="reto-juego" hidden></div>
       <div class="reto__clave"><span class="reto__cajas" id="reto-cajas"></span><span class="reto__candado" id="reto-estado"></span><input id="reto-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="Respuesta"></div>
-      <div class="reto__ok" id="reto-ok" hidden><b>✓ ¡Correcto!</b><span id="reto-ok-txt"></span></div>
-      <div class="reto__pie"><p class="reto__alb" id="reto-alb"><span class="cara"><img id="reto-alb-img" alt=""></span><span id="reto-alb-txt"></span></p><div class="reto__pasos"><button class="btn" id="reto-atras" aria-label="Atrás">←</button><button class="btn oscuro" id="reto-sig"></button></div></div>
+      <div class="reto__ok" id="reto-ok" hidden><span class="reto__ok-letra" id="reto-ok-letra"></span><div><b id="reto-ok-tit">¡Correcto!</b><span id="reto-ok-txt"></span></div></div>
+      <div class="reto__pie"><p class="reto__alb" id="reto-alb"><span class="cara"><img id="reto-alb-img" alt=""></span><span id="reto-alb-txt"></span></p><div class="reto__pasos"><button class="btn" id="reto-atras" aria-label="Atrás"><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn oscuro" id="reto-sig"></button></div></div>
     </section>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
   </main>
@@ -67,7 +67,7 @@
     <figure class="fig" style="margin:0"><img id="alb" alt="Alberto"></figure>
     <div class="boc" id="boc"><p class="quien">Alberto</p><p id="txt" aria-live="polite"></p><span class="mas" id="mas" hidden></span></div>
     <div class="pasos">
-      <button class="btn" id="atras" aria-label="Atrás">←</button>
+      <button class="btn" id="atras" aria-label="Atrás"><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="btn oscuro" id="sig"></button>
     </div>
   </aside>
@@ -109,6 +109,6 @@
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my1jglbp"></script>
+<script src="app.js?v=my1joh5j"></script>
 </body>
 </html>
