@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><title>Cubic Lab · Prueba de estabilidad de Dualito</title>
+<script>
+// La web de Alberto solo reenvía archivos de primer nivel (/cubic-lab/lab/archivo).
+// Los recursos del motor viven en /resources/ (un nivel arriba): se reescribe esa ruta del worker.
+(function(){var B=window.Blob,aqui=new URL("./",location.href).href,arriba=new URL("../resources/",location.href).href;
+window.Blob=function(p,o){return new B((p||[]).map(function(x){return typeof x==="string"?x.split(aqui+"resources/").join(arriba):x}),o)};
+window.Blob.prototype=B.prototype;})();
+</script>
 <script src="xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
 <style>
 html,body{margin:0;height:100%;background:#1c1830;font-family:system-ui,sans-serif;overflow:hidden}
@@ -17,5 +24,5 @@ html,body{margin:0;height:100%;background:#1c1830;font-family:system-ui,sans-ser
 <button id="otra" hidden>Buscar otra tarjeta</button>
 <section id="portada"><h1>Prueba: Dualito estable</h1><p>Apunta a una tarjeta de la ruta. Dualito aparece encima y se queda clavado: muévete, rodéalo y acércate.</p><button id="empezar">Empezar</button></section>
 <p id="creditos">Seguimiento: 8th Wall Engine © Niantic Spatial, Inc. (XR Engine License, sin garantías)</p>
-<script src="app.js?v=my0xz6m0"></script>
+<script src="app.js?v=my0yqkrs"></script>
 </body></html>
