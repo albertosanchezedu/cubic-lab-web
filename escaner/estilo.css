@@ -121,12 +121,13 @@ body.con-tuto .panel{position:relative;z-index:46}
 .portada .titulo{margin:0;font:700 clamp(60px,15vw,128px)/.92 var(--titulo);letter-spacing:-3px;white-space:nowrap;color:#fff;animation:none}
 .portada .titulo span{display:inline-block;animation:letra .9s var(--suave) both;animation-delay:calc(.45s + var(--i) * .05s)}
 @keyframes letra{from{opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-/* Portada de Modo Dualito: Cubic Lab manda; debajo, la línea con los colores de los ojos de Dualito y el nombre del lab */
-.portada .linea{margin:6px 0 0;font:700 30px/1.05 var(--titulo);letter-spacing:-.5px;background:linear-gradient(90deg,#9fd2ff,#fff 50%,#ffb070);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.95s}
-.portada .tema{margin:10px 0 26px;font:600 17px/1.2 var(--titulo);letter-spacing:0;color:#ffffffd9;animation-delay:1.05s}
-html.escritorio .portada .linea{font-size:26px}
-html.escritorio .portada .tema{margin:6px 0 14px}
-html.escritorio .portada .ico-portada{margin-bottom:8px}
+/* Portada de Modo Dualito: la cara de Dualito con «Modo Dualito» (colores de sus ojos) justo debajo, como su firma;
+   aire, y luego lo de siempre: «La clase, en tres dimensiones», Cubic Lab (lo que manda) y el nombre del lab */
+.portada .linea{margin:2px 0 34px;font:700 26px/1.05 var(--titulo);letter-spacing:-.4px;background:linear-gradient(90deg,#9fd2ff,#fff 50%,#ffb070);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.2s}
+.portada .tema{margin:12px 0 26px;font:600 17px/1.2 var(--titulo);letter-spacing:0;color:#ffffffd9;animation-delay:1.05s}
+html.escritorio .portada .linea{font-size:22px;margin:4px 0 22px}
+html.escritorio .portada .tema{margin:8px 0 14px}
+html.escritorio .portada .ico-portada{margin-bottom:16px}
 .portada .tema:before{content:"✦ ";color:#ff9d5c}
 .portada #ini{padding:15px 40px;font-size:17px;background:#fff;color:var(--oscuro);box-shadow:0 14px 44px -12px #000c;animation-delay:1.25s}
 .pc .txt{margin:-4px 0 8px;color:#ffffffcc;font-size:15px;line-height:1.4}
