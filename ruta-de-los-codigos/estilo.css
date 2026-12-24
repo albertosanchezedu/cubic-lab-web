@@ -549,3 +549,10 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 .donde #n-sub{font:600 12px/1.2 var(--texto);color:#4a4560}
 .donde .pista{width:120px}
 .donde #n-sub{max-width:58vw}
+
+/* Siguiente: más grande y claro (sin flecha) */
+#sig,#reto-sig{font:750 17px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif;letter-spacing:-.01em;min-height:52px}
+#reto-atras{min-height:52px;width:56px!important}
+.reto__ok{flex-direction:column;gap:4px;text-align:center}
+.reto__ok b{font-size:24px;color:#4f7350}
+.donde #n{font-size:15px}
