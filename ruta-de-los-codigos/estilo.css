@@ -465,3 +465,6 @@ body.con-tuto .panel{position:relative;z-index:46}
 .ra-despierta__carga{width:min(240px,70%);height:10px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #2e23631a,0 6px 16px -8px #2e236340;overflow:hidden}
 .ra-despierta__carga b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--morado),var(--orange));transition:width .25s linear}
 @media (prefers-reduced-motion:reduce){.ra-despierta__ojos,.ra-despierta__ojos i{animation:none}}
+
+/* El motor de seguimiento pone al lienzo un ancho en píxeles propio: se le obliga a llenar el cuadro, ni más ni menos */
+.ra-lienzo canvas{width:100%!important;height:100%!important}
