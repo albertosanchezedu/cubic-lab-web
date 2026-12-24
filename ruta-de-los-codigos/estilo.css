@@ -441,3 +441,4 @@ body.con-tuto .panel{position:relative;z-index:46}
 .reto-pleno .reto>.reto__pie{margin-bottom:0}
 .reto__pasos{display:flex;gap:8px}.reto__pasos #reto-sig{flex:1}
 .reto__pasos #reto-atras{flex:none;width:52px;padding:0}
+.reto-pleno .reto__alb{display:none!important}
