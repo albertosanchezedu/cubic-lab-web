@@ -523,3 +523,4 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 .a-inicio svg{width:15px;height:15px;vertical-align:-2px}
 .a-inicio small{font:600 11.5px/1.3 var(--texto);letter-spacing:0;text-transform:none;color:#ffffffb3}
 .a-inicio button{position:absolute;right:7px;top:7px;width:24px;height:24px;border:0;border-radius:50%;background:#ffffff26;color:inherit;font-size:11px;cursor:pointer}
+#cam{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
