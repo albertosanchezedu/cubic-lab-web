@@ -469,3 +469,20 @@ body.con-tuto .panel{position:relative;z-index:46}
 
 /* El motor de seguimiento pone al lienzo un ancho en píxeles propio: se le obliga a llenar el cuadro, ni más ni menos */
 .ra-lienzo canvas{width:100%!important;height:100%!important}
+
+/* Coger lo que enseña Dualito: aparece encima del objeto cuando estás cerca; se mantiene pulsado y el aro se llena */
+.ra-coger{position:absolute;z-index:5;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;animation:coger-sale .35s var(--suave) both}
+.ra-coger:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,#ffd9a8cc 0,#ef8a3c55 45%,#ef8a3c00 70%);animation:coger-brillo 1.4s ease-in-out infinite}
+.ra-coger__aro{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--p,0) * 1turn),#ffffffb3 0);-webkit-mask:radial-gradient(circle,transparent 0 57%,#000 59%);mask:radial-gradient(circle,transparent 0 57%,#000 59%);box-shadow:0 8px 24px -8px #2e236399}
+.ra-coger__dedo{position:absolute;inset:13px;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:30px;line-height:1;box-shadow:inset 0 -3px 0 #0000000f;transition:transform .2s var(--suave)}
+.ra-coger b{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:var(--oscuro);color:#fff;font:700 13px/1.1 var(--texto);white-space:nowrap;box-shadow:0 8px 20px -8px #0008}
+.ra-coger.pulsando .ra-coger__dedo{transform:scale(.88)}
+.ra-coger.pulsando:before{animation-duration:.5s}
+@keyframes coger-sale{from{opacity:0;transform:scale(.6)}}
+@keyframes coger-brillo{50%{transform:scale(1.15);opacity:.65}}
+/* Bocadillo de Dualito en la cámara: blanco del todo, se desliza (no salta) y el texto nuevo entra suave */
+.con-camara .dice{background:#fff;opacity:1;transition:opacity .25s var(--suave);will-change:left,top}
+.con-camara .dice.lejos,.con-camara .dice.tapado{opacity:0;pointer-events:none}
+.con-camara .dice:after{right:auto;left:var(--cola,70%);margin-left:-10px}
+.dice__t{display:block;animation:dice-texto .3s var(--suave) both}
+@keyframes dice-texto{from{opacity:0;transform:translateY(4px)}}
