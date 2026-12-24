@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2e2363">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cubic Lab">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Cubic Lab · Escáner</title>
+<link rel="stylesheet" href="estilo.css?v=my1k1ns0">
+<link rel="stylesheet" href="escaner.css?v=my1k1ns0">
+</head>
+<body>
+<section class="portada esc" id="esc">
+  <video id="v" playsinline muted autoplay></video>
+  <div class="esc__velo"></div>
+  <div class="esc__arriba">
+    <div class="ico-portada"><div class="ra-despierta__cara"><span class="ra-despierta__ojos"><i></i><i></i></span></div></div>
+    <h1 class="titulo">Cubic Lab</h1>
+    <p class="esc__txt" id="txt">Escanea el QR del Cubic Lab en el que estás</p>
+  </div>
+  <div class="esc__marco" id="marco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="esc__abajo">
+    <button class="btn esc__btn" id="activar" hidden>Activar la cámara</button>
+    <a class="esc__ultimo" id="ultimo" hidden></a>
+  </div>
+</section>
+<script src="app.js?v=my1k1ns0"></script>
+</body>
+</html>
