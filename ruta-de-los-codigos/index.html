@@ -6,10 +6,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2e2363">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cubic Lab">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Cubic Lab · La ruta de los códigos</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my1i6vs4">
+<link rel="stylesheet" href="estilo.css?v=my1ild1j">
 
 </head>
 <body>
@@ -52,6 +58,7 @@
       <p class="reto__txt" id="reto-txt"></p>
       <div id="reto-juego" hidden></div>
       <div class="reto__clave"><span class="reto__cajas" id="reto-cajas"></span><span class="reto__candado" id="reto-estado"></span><input id="reto-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="Respuesta"></div>
+      <div class="reto__ok" id="reto-ok" hidden><b>✓ ¡Correcto!</b><span id="reto-ok-txt"></span></div>
       <div class="reto__pie"><p class="reto__alb" id="reto-alb"><span class="cara"><img id="reto-alb-img" alt=""></span><span id="reto-alb-txt"></span></p><div class="reto__pasos"><button class="btn" id="reto-atras" aria-label="Atrás">←</button><button class="btn oscuro" id="reto-sig"></button></div></div>
     </section>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
@@ -74,6 +81,8 @@
     <h1 class="titulo" id="titulo" aria-label="Cubic Lab">Cubic Lab</h1>
     <p class="tema">La ruta de los códigos</p>
     <button class="btn" id="ini">Entrar</button>
+    <button class="de-cero" id="de-cero" hidden>Empezar de cero</button>
+    <p class="a-inicio" id="a-inicio" hidden>Para verlo a pantalla completa: <b>Compartir</b> → <b>Añadir a pantalla de inicio</b><button aria-label="Cerrar" id="a-inicio-x">✕</button></p>
     <div class="en-movil" id="en-movil" hidden><div class="qr" id="qr-port"></div><p><b>Ábrelo en el móvil</b>Escanea el código con la cámara del móvil.</p><div class="profe"><button class="btn" id="probar" hidden>✦ Preparar la ruta</button></div></div>
   </div>
   <footer class="pie">Cubic Lab · © Alberto Sánchez Cabanillas<br>Todos los derechos reservados</footer>
@@ -100,6 +109,6 @@
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my1i6vs4"></script>
+<script src="app.js?v=my1ild1j"></script>
 </body>
 </html>
