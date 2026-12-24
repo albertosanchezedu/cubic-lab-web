@@ -429,3 +429,15 @@ body.con-tuto .panel{position:relative;z-index:46}
 
 /* Truco del profe: solución del reto */
 .reto__sol{margin:.4rem 0 0;padding:.35rem .7rem;border-radius:99px;background:#2e2363;color:#fff;font:600 .85rem/1.3 "Inter Variable",Inter,sans-serif;text-align:center}
+
+/* Retos a pantalla completa: sin el bloque de Alberto; su frase y los botones, abajo dentro del reto */
+.reto-pleno .panel{display:none!important}
+.reto-pleno .raiz{grid-template-rows:auto minmax(0,1fr)}
+.reto__pie{display:none}
+.reto-pleno .reto__pie{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:auto;padding-top:10px}
+.reto__alb{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 6px;border-radius:16px;background:#ffffffe6;color:#2a2a2f;font:500 .86rem/1.3 "Inter Variable",Inter,sans-serif;text-align:left}
+.reto__alb .cara{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#efeaf8;flex:none;position:relative}.reto__alb .cara img{position:absolute;left:50%;top:3px;height:250%;transform:translateX(-50%)}
+.reto__alb:has(#reto-alb-txt:empty){display:none}
+.reto-pleno .reto>.reto__pie{margin-bottom:0}
+.reto__pasos{display:flex;gap:8px}.reto__pasos #reto-sig{flex:1}
+.reto__pasos #reto-atras{flex:none;width:52px;padding:0}
