@@ -323,7 +323,7 @@ body.con-tuto .panel{position:relative;z-index:46}
 .reto input{position:absolute;left:50%;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
 .reto.abierto i{background:#e4efe2;box-shadow:inset 0 0 0 2px #4f7350;color:#2f5130}
 .reto.abierto .reto__candado{background:#4f7350;box-shadow:none;animation:sale .45s var(--suave)}
-.reto.abierto .reto__candado:after{content:"¡Abierto!"}
+.reto.abierto .reto__candado:after{content:"Abierto"}
 /* Tablet: un poco más grande */
 @media (min-width:600px){.reto{gap:20px}.reto>*{max-width:440px}.reto__dice p{font-size:19px}.reto__cara{width:56px;height:45px}.ticket{font-size:15px}.reto__pistas .ticket{font-size:16px;padding:18px 22px 20px}.ticket .num{font-size:19px}.ticket .hueco{font-size:20px}.ticket .hueco i{width:50px;height:60px;font-size:32px}.reto__txt{font-size:15px}}
 /* Ordenador: «Preparar la ruta» (sitios de cada QR, pegatinas en PDF y QR en pantalla) */
@@ -494,22 +494,34 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 /* Bocadillo de Dualito: el dato de la ruta (sitio, letra, producto), aparte de lo que dice */
 .dice__dato{display:block;width:fit-content;margin-top:6px;padding:3px 10px;border-radius:99px;background:#efe9fb;color:var(--morado);font:750 13.5px/1.3 var(--texto)}
 
-/* Reto acertado: cartel verde y «Siguiente» latiendo */
-.reto__ok{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 16px 13px;border-radius:18px;background:#4f7350;color:#fff;text-align:center;box-shadow:0 16px 32px -14px #10240f;animation:sale .5s var(--suave) both}
+/* Reto acertado: la letra ocupa el hueco del teclado (no mueve nada) y «Siguiente» late */
+#reto-teclado,#reto-juego{position:relative}
+.teclado.hecho button{visibility:hidden}
+.reto__ok{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 18px;border-radius:20px;background:#f4efff;color:var(--oscuro);text-align:left;animation:okEntra .4s var(--suave) both}
 .reto__ok[hidden]{display:none}
-.reto__ok b{font:800 21px/1.1 "Bricolage Grotesque Variable","Inter Variable",sans-serif;letter-spacing:-.01em}
-.reto__ok span{font:600 14.5px/1.35 "Inter Variable",Inter,sans-serif;color:#ffffffeb}
+#reto-juego>.reto__ok{inset:auto 0 0;min-height:88px}
+.reto__ok-letra{display:none}
+.reto__ok.con-letra .reto__ok-letra{display:grid;place-items:center;flex:none;width:72px;height:80px;border-radius:16px;background:#2e2363;color:#fff;font:800 46px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif}
+.reto__ok>div{display:grid;gap:4px;min-width:0}
+.reto__ok b{font:800 20px/1.15 "Bricolage Grotesque Variable","Inter Variable",sans-serif;letter-spacing:-.01em;color:#2e2363}
+.reto__ok span:not(.reto__ok-letra){font:550 14px/1.35 "Inter Variable",Inter,sans-serif;color:#4a4560}
 .reto__ok span:empty{display:none}
-#reto-sig.brilla,#sig.brilla{background:var(--orange);color:#fff;animation:brillaSig 1.5s ease-in-out infinite}
-@keyframes brillaSig{0%,100%{box-shadow:0 0 0 0 #ef8a3c99}50%{box-shadow:0 0 0 9px #ef8a3c00;transform:scale(1.03)}}
+@keyframes okEntra{from{opacity:0}}
+#reto-sig.brilla,#sig.brilla{background:var(--orange);color:#fff;animation:brillaSig 1.6s ease-in-out infinite}
+@keyframes brillaSig{0%,100%{box-shadow:0 0 0 0 #ef8a3c80}55%{box-shadow:0 0 0 10px #ef8a3c00}}
+/* Candado: icono de verdad, sin emojis ni «check» */
+.reto__candado svg{width:17px;height:17px}
+.reto.abierto .reto__candado{animation:none}
+/* Botón atrás: flecha centrada y de buen tamaño */
+#atras,#reto-atras{display:grid;place-items:center;padding:0}
+.flecha{width:22px;height:22px;display:block}
 
-/* Cabecera por estaciones: seis puntos */
-.pista.puntos{display:flex;gap:4px;width:84px;height:6px;background:none;overflow:visible}
-.pista.puntos i{display:none}
-.pista.puntos b{flex:1;border-radius:9px;background:var(--line);transition:background .4s}
-.pista.puntos b.hecho{background:linear-gradient(90deg,var(--morado),#ad94e6)}
-.pista.puntos b.ahora{background:var(--orange);animation:late 1.6s ease-in-out infinite}
-.donde #n{font-weight:700;color:var(--oscuro)}
+/* Cabecera: como antes (texto suave y barra lila), con la estación y la tarjeta para que el profe sepa dónde va cada pareja */
+.pista.puntos b{display:none}
+.donde #n-sub{display:block;margin-top:3px;font:500 10.5px/1.2 var(--texto);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.donde #n-sub[hidden]{display:none}
+.donde #n{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.donde .pista{margin-left:auto;margin-right:auto}
 
 /* Portada: empezar de cero y aviso de iPhone */
 .de-cero{margin-top:12px;padding:8px 16px;border:0;border-radius:99px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff40;color:#fff;font:700 14px/1.2 var(--texto);cursor:pointer}
@@ -524,3 +536,16 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 .a-inicio small{font:600 11.5px/1.3 var(--texto);letter-spacing:0;text-transform:none;color:#ffffffb3}
 .a-inicio button{position:absolute;right:7px;top:7px;width:24px;height:24px;border:0;border-radius:50%;background:#ffffff26;color:inherit;font-size:11px;cursor:pointer}
 #cam{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* Candado: solo un icono junto a las casillas (sin píldora que parezca botón) */
+.reto__candado{height:26px;padding:0;background:none!important;box-shadow:none!important;color:#ffffff99}
+.reto__candado:after,.reto.abierto .reto__candado:after{content:none}
+.reto.abierto .reto__candado{color:#9fd19a}
+.reto__candado svg{width:22px;height:22px}
+/* Atrás dentro del reto: secundario, oscuro como el teclado, flecha blanca */
+#reto-atras{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}
+/* Cabecera legible para el profe */
+.donde #n{font:700 14px/1.2 var(--texto);color:var(--oscuro)}
+.donde #n-sub{font:600 12px/1.2 var(--texto);color:#4a4560}
+.donde .pista{width:120px}
+.donde #n-sub{max-width:58vw}
