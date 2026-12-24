@@ -394,3 +394,35 @@ body.con-tuto .panel{position:relative;z-index:46}
 .jg-rueda__l.gira{animation:sube .2s}
 .jg--hecho .jg-rueda__l{background:#e4efe2;color:#2f5130}.jg--hecho .jg-rueda__b{opacity:.3}
 @media (min-width:600px){.jg-slot b,.jg-pieza b{font-size:20px}.jg-carta{font-size:20px;min-height:110px}.cara{font-size:14px}.cara--a{font-size:19px}.jg-rueda__l{width:54px;height:66px;font-size:34px}.jg-rueda__b{width:54px}}
+/* Cámara dormida durante los retos: fundido suave a oscuro y vuelta */
+#ra-video,#ra-lienzo{transition:opacity .45s var(--suave),filter .45s}
+.dormida #ra-video,.dormida #ra-lienzo{opacity:0;filter:blur(6px)}
+/* El reto siempre cabe: centrado «seguro» (si sobra contenido, empieza arriba y se desplaza) y versión compacta */
+.reto{justify-content:flex-start}.reto>:first-child{margin-top:auto}.reto>:last-child{margin-bottom:auto}
+.reto>[hidden]{display:none!important}
+.reto.apretado{gap:9px;padding:12px 14px}
+.apretado .reto__dice p{font-size:14px;padding:8px 12px 9px}.apretado .reto__cara{width:38px;height:30px}
+.apretado .reto__pistas .ticket{font-size:12.5px;padding:10px 14px 11px}
+.apretado .reto__txt{font-size:12px}
+.apretado i{width:42px;height:50px;font-size:25px;border-radius:13px}
+.apretado .reto__candado{height:32px;font-size:14px}
+.apretado .jg-sim{aspect-ratio:1.6}.apretado .jg-carta{min-height:70px;font-size:15px}
+.muy-apretado .reto__candado{display:none}
+.muy-apretado .reto__txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.apretado .reto__pistas .ticket:after{height:14px;margin-top:5px}.muy-apretado .reto__pistas .ticket:after{display:none}
+/* Foto con Dualito: botón redondo abajo a la derecha y destello */
+.ra-foto{position:absolute;z-index:4;right:12px;bottom:12px;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;background:#fffffff2;color:var(--oscuro)}
+.ra-foto svg{width:26px;height:26px}
+.ra-flash{position:absolute;z-index:8;inset:0;background:#fff;pointer-events:none;animation:flash .55s ease-out forwards}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+.con-reto .ra-foto{display:none}
+/* Fotomatón: poses en fila arriba, foto grande abajo en el centro */
+.ra-poses{position:absolute;z-index:4;left:10px;right:10px;top:62px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ra-poses button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:50px;padding:6px 6px 5px;border:0;border-radius:14px;background:#ffffffe0;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px #0006}
+.ra-poses small{font:700 9.5px/1.1 var(--texto);color:var(--oscuro)}
+.ra-poses button.on{background:var(--morado)}.ra-poses button.on small{color:#fff}
+.fotomaton .ra-foto{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:68px;height:68px;box-shadow:0 0 0 5px #ffffff66}
+.fotomaton .ra-foto svg{width:32px;height:32px}
+.fotomaton .ra-sigue{bottom:96px}
+.fotomaton .ra-poses{top:auto;bottom:98px}
+.fotomaton .ra-sigue{bottom:auto;top:112px}
