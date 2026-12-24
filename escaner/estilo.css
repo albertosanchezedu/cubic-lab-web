@@ -562,3 +562,6 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 .reto__ok{flex-direction:column;gap:4px;text-align:center}
 .reto__ok b{font-size:24px;color:#4f7350}
 .donde #n{font-size:15px}
+/* Portada más visual: en el ordenador, solo el icono del móvil, «Ábrelo en el móvil» y el QR (sin frases) */
+.en-movil .en-movil__tit{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font:700 22px/1.2 var(--titulo);color:#fff}
+.en-movil__tit svg{width:26px;height:26px;color:#ffb070}
