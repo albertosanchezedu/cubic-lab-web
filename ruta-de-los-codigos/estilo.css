@@ -442,3 +442,12 @@ body.con-tuto .panel{position:relative;z-index:46}
 .reto__pasos{display:flex;gap:8px}.reto__pasos #reto-sig{flex:1}
 .reto__pasos #reto-atras{flex:none;width:52px;padding:0}
 .reto-pleno .reto__alb{display:none!important}
+
+/* Teclado propio del reto (el del móvil no se abre) */
+.teclado{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;max-width:340px}
+.teclado.con-letras{grid-template-columns:repeat(6,1fr)}
+.teclado button{height:42px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font:700 18px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif;box-shadow:inset 0 0 0 1px #ffffff2e;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.teclado button:active{background:#ef8a3c;transform:scale(.96)}
+.teclado .borra{background:#ffffff10;font-size:16px}
+.apretado .teclado button{height:36px}.muy-apretado .teclado button{height:32px;font-size:16px}
+.reto__clave input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
