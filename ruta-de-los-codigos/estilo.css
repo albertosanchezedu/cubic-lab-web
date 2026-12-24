@@ -396,7 +396,8 @@ body.con-tuto .panel{position:relative;z-index:46}
 @media (min-width:600px){.jg-slot b,.jg-pieza b{font-size:20px}.jg-carta{font-size:20px;min-height:110px}.cara{font-size:14px}.cara--a{font-size:19px}.jg-rueda__l{width:54px;height:66px;font-size:34px}.jg-rueda__b{width:54px}}
 /* Cámara dormida durante los retos: fundido suave a oscuro y vuelta */
 #ra-video,#ra-lienzo{transition:opacity .45s var(--suave),filter .45s}
-.dormida #ra-video,.dormida #ra-lienzo{opacity:0;filter:blur(6px)}
+.dormida #ra-video,.dormida #ra-lienzo,.dormida .ra-fondo{opacity:0;filter:blur(6px)}
+.camara>canvas.ra-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;transition:opacity .45s var(--suave),filter .45s}
 /* El reto siempre cabe: centrado «seguro» (si sobra contenido, empieza arriba y se desplaza) y versión compacta */
 .reto{justify-content:flex-start}.reto>:first-child{margin-top:auto}.reto>:last-child{margin-bottom:auto}
 .reto>[hidden]{display:none!important}
