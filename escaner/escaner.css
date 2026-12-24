@@ -1,0 +1,22 @@
+/* Escáner de la app (pantalla de inicio): la cámara de fondo, Dualito arriba y el marco del QR en el centro */
+.esc{place-content:stretch;grid-template-rows:auto 1fr auto;padding:max(28px,env(safe-area-inset-top)) 22px max(26px,env(safe-area-inset-bottom));overflow:hidden}
+.esc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.esc.con-camara video{opacity:1}
+.esc__velo{position:absolute;inset:0;background:linear-gradient(#1b1438e6,#1b143866 34%,#1b143800 50%,#1b143866 66%,#1b1438e6);opacity:0;transition:opacity .6s}
+.esc.con-camara .esc__velo{opacity:1}
+.esc__arriba,.esc__abajo,.esc__marco{position:relative;z-index:1}
+.esc__arriba{display:grid;justify-items:center;gap:6px}
+.esc .titulo{margin:4px 0 0;font-size:40px}
+.esc__txt{margin:0;max-width:280px;font:600 16px/1.35 var(--texto);color:#ffffffe6}
+.esc__marco{align-self:center;justify-self:center;width:min(62vw,250px);aspect-ratio:1}
+.esc__marco i{position:absolute;width:42px;height:42px;border:5px solid #fff;filter:drop-shadow(0 2px 6px #0006)}
+.esc__marco i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:16px 0 0 0}
+.esc__marco i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 16px 0 0}
+.esc__marco i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 16px}
+.esc__marco i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 16px 0}
+.esc:not(.con-camara) .esc__marco{opacity:.35}
+.esc.leido .esc__marco i{border-color:#9fd19a}
+.esc__abajo{display:grid;justify-items:center;gap:12px}
+.esc__btn{padding:14px 26px;background:#fff;color:var(--oscuro);font:750 17px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif}
+.esc__ultimo{padding:10px 16px;border-radius:99px;background:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff40;color:#fff;font:650 14px/1.2 var(--texto);text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.esc__ultimo[hidden],.esc__btn[hidden]{display:none}
