@@ -565,3 +565,10 @@ div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:sca
 /* Portada más visual: en el ordenador, solo el icono del móvil, «Ábrelo en el móvil» y el QR (sin frases) */
 .en-movil .en-movil__tit{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font:700 22px/1.2 var(--titulo);color:#fff}
 .en-movil__tit svg{width:26px;height:26px;color:#ffb070}
+/* «Toca para seguir»: un dedo que toca (en vez del círculo), y sin «Mover» (Dualito ya se coloca solo en la tarjeta) */
+.ra-mover{display:none!important}
+.ra-sigue__dedo{width:22px;height:22px;flex:none;color:#fff;animation:dedoToca 1.4s ease-in-out infinite;transform-origin:50% 80%}
+.ra-sigue__onda{animation:ondaToca 1.4s ease-out infinite;transform-origin:9px 5px}
+@keyframes dedoToca{0%,100%{transform:translateY(0)}40%{transform:translateY(2px) scale(.94)}}
+@keyframes ondaToca{0%,30%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.ra-sigue__dedo,.ra-sigue__onda{animation:none}}
