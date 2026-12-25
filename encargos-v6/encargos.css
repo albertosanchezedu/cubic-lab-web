@@ -23,38 +23,72 @@
 /* Marco: lo añade el motor encima de la foto (nunca va en la imagen) */
 .esc__marco{position:absolute;inset:0;pointer-events:none;z-index:3}
 .esc__fx{position:absolute;inset:0}
-.esc__fx.vineta{background:radial-gradient(120% 95% at 50% 48%,transparent 58%,#140f28 130%)}
-.esc__fx.scan{background:repeating-linear-gradient(0deg,#0000 0 2px,#14102a 2px 3px);mix-blend-mode:multiply;opacity:.05}
-.esc__rot{position:absolute;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);height:26px;padding:0 11px;border-radius:var(--rp);background:#1c1830a6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:650 11px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.esc__rot.arriba{left:50%;top:12px;transform:translateX(-50%)}
-.esc__rot.estas{height:auto;padding:6px 14px;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0;font-size:12.5px;text-align:center;border-radius:16px}
-.esc__rot.estas small{font:650 9.5px/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-.esc__rot.abajo-izq{left:10px;bottom:10px}
-.esc__rot.abajo-der{right:10px;bottom:10px;max-width:46%}
-.esc__rot.provisional{background:#fff3;color:#fff;font-size:9.5px;height:20px;padding:0 8px;box-shadow:inset 0 0 0 1px #ffffff55}
-.esc__ruido{position:absolute;inset:0;width:100%;height:100%;z-index:6;opacity:0;pointer-events:none;transition:opacity .12s;image-rendering:pixelated}
+/* Marco de cámara (como la referencia de Alberto): CAM 1 arriba a la izquierda, tienda y canal arriba a la derecha,
+   timecode abajo en el centro sobre caja negra, scanlines grises sutiles y viñeta. Nada de píldoras. */
+.esc__fx.vineta{background:radial-gradient(130% 100% at 50% 50%,transparent 55%,#000a 120%)}
+.esc__fx.scan{background:repeating-linear-gradient(0deg,#0000 0 2px,#8a8a8a 2px 3px);mix-blend-mode:multiply;opacity:.16}
+.cctv__cam,.cctv__info,.cctv__tc,.foto__marca{position:absolute;color:#fff;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-shadow:0 0 2px #000c,0 1px 1px #0009;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cctv__cam{left:18px;top:16px;display:flex;align-items:center;gap:8px;font:500 17px/1 var(--texto);letter-spacing:.04em}
+.cctv__info{right:16px;top:15px;font:600 9.5px/1.25 var(--texto);letter-spacing:.07em;text-align:right;text-transform:uppercase;text-shadow:0 0 3px #000,0 1px 2px #000c}
+.cctv__tc{left:50%;bottom:16px;transform:translateX(-50%);padding:2px 5px;background:#000;font-size:12.5px;letter-spacing:.04em;text-shadow:none}
+.foto__marca{left:12px;top:12px;display:flex;align-items:center;gap:6px;font:600 10px/1 var(--texto);letter-spacing:.04em;opacity:.85}
+.foto__prov{position:absolute;left:12px;bottom:12px;padding:3px 7px;border-radius:var(--rp);background:#0005;color:#fff;font:650 9px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase}
+/* «Dualito conectado»: su visor en pequeño (ojo azul de Alberto y ojo naranja de la estrella de Distrito Cero) */
+.dua-on{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:20px;height:12px;border-radius:6px;background:#1d1a2a;box-shadow:0 0 0 1px #ffffff59}
+.dua-on i{width:3px;height:6px;border-radius:2px;background:#5fb4ff;box-shadow:0 0 3px #5fb4ff}
+.dua-on i+i{background:#ff9a3c;box-shadow:0 0 3px #ff9a3c}
+.dua-on{animation:duaOn 5s ease-in-out infinite}
+@keyframes duaOn{0%,92%,100%{opacity:1}95%{opacity:.55}}
+/* Conexión con una cámara: fondo negro, nieve gris tenue, señal y texto; luego aparece la imagen */
+.esc__conecta{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:12px;background:#000;color:#d8d8d8;font:500 12.5px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;transition:opacity .35s ease}
+.esc__conecta[hidden]{display:none}
+.esc__conecta.sale{opacity:0}
+.esc__conecta p{position:relative;margin:0;padding:0 24px}
+.esc__nieve{position:absolute;inset:0;width:100%;height:100%;opacity:.35;image-rendering:pixelated}
+.esc__senal{position:relative;display:flex;align-items:flex-end;gap:3px;height:16px}
+.esc__senal i{width:4px;border-radius:1px;background:#d8d8d8;opacity:.25;animation:senal var(--ms,2s) steps(1) both}
+.esc__senal i:nth-child(1){height:25%;animation-name:senal1}.esc__senal i:nth-child(2){height:50%;animation-name:senal2}.esc__senal i:nth-child(3){height:75%;animation-name:senal3}.esc__senal i:nth-child(4){height:100%;animation-name:senal4}
+@keyframes senal1{10%,100%{opacity:1}}@keyframes senal2{35%,100%{opacity:1}}@keyframes senal3{60%,100%{opacity:1}}@keyframes senal4{82%,100%{opacity:1}}
+.esc__conecta.quieta .esc__senal i{animation:none;opacity:1}
+/* Giroscopio: tutorial breve antes de usarlo (solo escenas con giro) e interruptor pequeño en la foto */
+.giro-tuto{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#0d0a1fb3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.giro-tuto[hidden]{display:none}
+.giro-tuto__c{display:grid;justify-items:center;gap:8px;width:min(290px,84%);padding:18px 18px 16px;border-radius:var(--r2);background:#fff;text-align:center;animation:sube .35s var(--suave)}
+.giro-tuto__c b{font:750 17px/1.15 var(--titulo);color:var(--oscuro)}
+.giro-tuto__c p{margin:0;font:500 13px/1.35 var(--texto);color:#3b3650}
+.giro-tuto__c .btn{justify-self:stretch;margin-top:4px}
+.giro-tuto__sw{display:flex;align-items:center;gap:8px;min-height:44px;font:650 13px/1 var(--texto);color:var(--oscuro)}
+.giro-tuto__sw input{width:20px;height:20px;accent-color:var(--morado)}
+.giro-tuto__movil{width:26px;height:42px;border-radius:6px;border:2.5px solid var(--oscuro);animation:giroMovil 2.4s ease-in-out infinite}
+@keyframes giroMovil{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+.giro-int{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font:650 10px/1 var(--texto);letter-spacing:.04em;text-shadow:0 1px 2px #000a;pointer-events:auto;cursor:pointer;opacity:.85}
+.giro-int i{position:relative;width:22px;height:12px;border-radius:6px;background:#ffffff55}
+.giro-int i:after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .2s}
+.giro-int.on i{background:var(--orange)}.giro-int.on i:after{transform:translateX(10px)}
 .esc__guia{position:absolute;z-index:6;left:50%;top:56px;transform:translateX(-50%);margin:0;padding:9px 15px;border-radius:var(--rp);background:#1c1830b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:650 13px/1.25 var(--texto);text-align:center;width:max-content;max-width:calc(100% - 40px);pointer-events:none;animation:sube .45s var(--suave)}
 .esc__guia[hidden]{display:none}
 .con-esc .velo{display:none}
 
-/* Chispas: bien visibles (48 px, halo, anillo y destello); las de lupa casi no se ven */
-.chispa{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:2}
-.chispa svg{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;overflow:visible;filter:drop-shadow(0 0 1.5px #5a2600) drop-shadow(0 0 8px #ff8a1c) drop-shadow(0 0 16px #ffb02ecc);animation:ting 2.5s var(--suave) infinite;animation-delay:var(--d,0s)}
-.chispa:before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2.5px solid #ffd27a;opacity:0;animation:anillo 2.5s ease-out infinite;animation-delay:var(--d,0s)}
-.chispa:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle,#fff4d6aa,#f5b84144 40%,#0000 70%);animation:halo 2.5s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
-@keyframes ting{0%,72%,100%{transform:scale(1) rotate(0)}82%{transform:scale(1.35) rotate(45deg)}90%{transform:scale(.95) rotate(45deg)}}
-@keyframes anillo{0%,72%{opacity:0;transform:scale(.6)}76%{opacity:1}100%{opacity:0;transform:scale(3)}}
-@keyframes halo{0%,100%{opacity:.6}82%{opacity:1}}
+/* Chispas: pequeñas y discretas, ancladas a una etiqueta, un precio o una caja. Destello de 15 px; la zona táctil (44 px) no se ve.
+   Un brillo muy sutil de vez en cuando; con .ayuda (60 s sin encontrar ninguna), algo más a menudo y con un halo suave. */
+.chispa{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.chispa svg{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;overflow:visible;opacity:.55;filter:drop-shadow(0 0 1px #0007) drop-shadow(0 0 3px #ffc24a99);animation:ting 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.chispa svg path{stroke-width:1}
+@keyframes ting{0%,86%,100%{opacity:.5;transform:scale(.9) rotate(0)}92%{opacity:1;transform:scale(1.15) rotate(30deg)}}
+.chispa:focus-visible{outline:2px solid #fff;outline-offset:-10px}
+.pide-ayuda .chispa svg{animation-duration:3.2s}
+.pide-ayuda .chispa:after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,#fff4d666,#0000 70%);animation:halo 3.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes halo{0%,100%{opacity:.2}90%{opacity:.9}}
 .chispa.cogida{pointer-events:none;animation:coge .35s var(--suave) forwards}
 @keyframes coge{to{transform:scale(.2);opacity:0}}
-.tenue{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,#fff6dccc,#f5b84155 45%,#0000 70%);pointer-events:none;animation:tenue 3s ease-in-out infinite}
+.tenue{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:.6;border-radius:50%;background:radial-gradient(circle,#fff6dccc,#f5b84155 45%,#0000 70%);pointer-events:none;animation:tenue 3s ease-in-out infinite}
 @keyframes tenue{50%{opacity:.35;transform:scale(.8)}}
 .en-lupa .tenue{background:radial-gradient(circle,#fff,#ffc24a 40%,#ef8a3c00 72%);animation:none;width:22px;height:22px;margin:-11px 0 0 -11px}
-.part{position:fixed;z-index:60;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle,#fff4d6,#f5b841 60%,#ef8a3c);pointer-events:none}
-.vuela-ch{position:fixed;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 0 8px #ef8a3c)}
+.part{position:fixed;z-index:60;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:radial-gradient(circle,#fff4d6,#f5b841 60%,#ef8a3c);pointer-events:none}
+.vuela-ch{position:fixed;z-index:61;width:16px;height:16px;margin:-8px 0 0 -8px;pointer-events:none;filter:drop-shadow(0 0 4px #ef8a3c)}
 .vuela-ch svg{width:100%;height:100%}
 .donde #n-sub.salta{animation:cuentaSalta .5s var(--suave)}
-@keyframes cuentaSalta{40%{transform:scale(1.25);color:var(--orange)}}
+@keyframes cuentaSalta{40%{color:var(--orange)}}
 
 /* Lupa: mantener el dedo quieto */
 .lupa{position:absolute;z-index:8;width:150px;height:150px;border-radius:50%;overflow:hidden;pointer-events:none;background:#2a2440;box-shadow:0 0 0 3px #ffffffd9,0 0 0 4px #2e236333,0 18px 40px -12px #000c;transform:scale(.3);opacity:0;transition:transform .16s var(--suave),opacity .12s,box-shadow .2s}
@@ -69,20 +103,20 @@
 .carga-lupa[hidden]{display:none}
 
 /* Chapas de los bordes: la otra cámara o foto de la misma tienda */
-.chapa{position:absolute;z-index:5;top:50%;display:flex;align-items:center;gap:6px;min-height:44px;max-width:44%;padding:0 12px;border:0;border-radius:var(--rp);background:#fffffff2;box-shadow:0 10px 26px -10px #0d0a1fcc;font:750 13px/1.1 var(--texto);color:var(--oscuro);transform:translateY(-50%);cursor:pointer;animation:aparece .35s var(--suave)}
+.chapa{position:absolute;z-index:5;top:50%;display:flex;align-items:center;gap:5px;min-height:44px;max-width:44%;padding:0 10px;border:0;border-radius:var(--rp);background:#14101fa6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 12px/1.1 var(--texto);color:#fff;transform:translateY(-50%);cursor:pointer;animation:aparece .35s var(--suave)}
 .chapa[hidden]{display:none}
 .chapa span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .chapa b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.chapa small{display:block;font:650 9.5px/1.1 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--morado)}
-.chapa.izq{left:8px}
-.chapa.der{right:8px}
-.chapa.nueva{box-shadow:0 0 0 3px var(--orange),0 10px 26px -10px #0d0a1fcc;animation:chapaLlama 1.6s ease-in-out infinite}
-@keyframes chapaLlama{50%{box-shadow:0 0 0 6px #ef8a3c55,0 10px 26px -10px #0d0a1fcc}}
+.chapa small{display:block;font:600 8.5px/1.1 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:#ffffffb3}
+.chapa.izq{left:6px}
+.chapa.der{right:6px}
+.chapa.nueva{box-shadow:inset 0 0 0 1.5px #ef8a3ccc}
 
 /* Dualito 3D en la esquina del visor: el asistente que abre el archivo */
 .esc-dua{position:absolute;z-index:4;right:2px;bottom:34px;width:108px;height:124px;overflow:visible;pointer-events:none;filter:drop-shadow(0 10px 14px #1c183066);animation:aparece .45s var(--suave)}
 .esc-dua .dualito-robot{position:absolute;inset:0;width:100%!important;height:100%!important}.esc-dua canvas{width:100%!important;height:100%!important;display:block}
 .esc-dua[hidden]{display:none}
+.esc-dua:not(.habla){opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .dice.en-esc{left:auto!important;right:14px;top:auto!important;bottom:166px!important;transform:none;max-width:min(74%,264px);z-index:6;--cola:78%;--colaY:24px}
 
 
@@ -180,7 +214,7 @@
 .sin-camara{margin-top:4px}
 html.escritorio .sin-camara{display:none}
 
-@media (prefers-reduced-motion:reduce){.chispa svg,.chispa:before,.chispa:after,.tenue,.onda-voz i,.punto.activo i,.chapa.nueva{animation:none}.esc__mueve.kenburns,.esc__mueve.dolly{animation:none}}
+@media (prefers-reduced-motion:reduce){.dua-on,.giro-tuto__movil,.chispa svg,.chispa:before,.chispa:after,.tenue,.onda-voz i,.punto.activo i,.chapa.nueva{animation:none}.esc__mueve.kenburns,.esc__mueve.dolly{animation:none}}
 .esc-dua.en-mapa{top:4px;bottom:auto;right:0;width:84px;height:96px}
 .mapa__ficha{z-index:6}
 .dice.en-esc.en-mapa{top:62px!important;bottom:auto!important;right:86px}
@@ -195,3 +229,6 @@ html.escritorio .sin-camara{display:none}
 .formatos__b{min-width:48px;min-height:36px;padding:0 9px;border:0;border-radius:var(--rp);background:transparent;color:#fff;font:750 13px/1 var(--texto);font-variant-numeric:tabular-nums;cursor:pointer}
 .formatos__b.activo{background:#fff;color:var(--oscuro)}
 .formatos__dato{margin:0;padding:5px 10px;border-radius:10px;background:#1c1830b3;color:#fff;font:600 10.5px/1.3 var(--texto);text-align:center;max-width:100%}
+/* Dualito en el cuadro de diálogo: su retrato es ancho y bajito (no un busto como Alberto o Aitana): entero, apoyado abajo */
+.panel.de-dualito .fig img{top:auto;bottom:0;width:122%;height:auto;max-width:none}
+.panel.de-dualito .quien{color:#c46a24}
