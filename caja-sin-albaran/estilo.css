@@ -121,8 +121,14 @@ body.con-tuto .panel{position:relative;z-index:46}
 .portada .titulo{margin:0;font:700 clamp(60px,15vw,128px)/.92 var(--titulo);letter-spacing:-3px;white-space:nowrap;color:#fff;animation:none}
 .portada .titulo span{display:inline-block;animation:letra .9s var(--suave) both;animation-delay:calc(.45s + var(--i) * .05s)}
 @keyframes letra{from{opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.portada .tema{margin:14px 0 30px;font:650 clamp(22px,5vw,32px)/1.15 var(--titulo);letter-spacing:-.6px;color:#e3d8fa;animation-delay:1.05s}
-.portada .tema:before{content:"✦ ";color:var(--orange)}
+/* Portada de Modo Dualito: la cara de Dualito con «Modo Dualito» (colores de sus ojos) justo debajo, como su firma;
+   aire, y luego lo de siempre: «La clase, en tres dimensiones», Cubic Lab (lo que manda) y el nombre del lab */
+.portada .linea{margin:2px 0 34px;font:700 26px/1.05 var(--titulo);letter-spacing:-.4px;background:linear-gradient(90deg,#9fd2ff,#fff 50%,#ffb070);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.2s}
+.portada .tema{margin:12px 0 26px;font:600 17px/1.2 var(--titulo);letter-spacing:0;color:#ffffffd9;animation-delay:1.05s}
+html.escritorio .portada .linea{font-size:22px;margin:4px 0 22px}
+html.escritorio .portada .tema{margin:8px 0 34px}
+html.escritorio .portada .ico-portada{margin-bottom:16px}
+.portada .tema:before{content:"✦ ";color:#ff9d5c}
 .portada #ini{padding:15px 40px;font-size:17px;background:#fff;color:var(--oscuro);box-shadow:0 14px 44px -12px #000c;animation-delay:1.25s}
 .pc .txt{margin:-4px 0 8px;color:#ffffffcc;font-size:15px;line-height:1.4}
 @media(max-width:600px){.portada .ante{font-size:2.9vw;letter-spacing:.14em;white-space:nowrap}}
@@ -245,3 +251,388 @@ body.con-tuto .panel{position:relative;z-index:46}
 .ra-guia p{margin:0;padding:9px 16px;border-radius:var(--rp);background:#1c1830b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:650;font-size:14px;text-align:center}
 .ra-sigue{bottom:68px}
 .pregunta .ra-sigue{bottom:122px}
+/* Preguntas con Alberto: las pistas arriba (una o dos) y las respuestas abajo, por encima del velo */
+.resp{z-index:7}
+.pregunta .velo{place-content:start center;padding-top:62px}
+.pregunta .velo>p{display:none}
+.etiqueta--grande{display:grid;gap:10px;background:none;box-shadow:none;padding:0;max-width:calc(100% - 24px)}
+.etiqueta--grande>div{padding:12px 16px;border-radius:16px;background:#fff8e8;box-shadow:inset 0 0 0 1.5px #d3a26d,0 8px 20px -10px #2e236380;text-align:left}
+.pregunta .etiqueta--grande>div{font-size:14px;padding:9px 14px}
+.etiqueta--grande b{display:block}
+/* ===== La ruta de los códigos ===== */
+/* Tablet: ocupa todo el ancho */
+@media (pointer:coarse) and (min-width:600px){.raiz{max-width:none;padding-left:16px;padding-right:16px}}
+/* Buscar el QR */
+.ra-qr{position:absolute;z-index:4;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;pointer-events:none}
+.ra-qr__marco{position:relative;width:min(62vw,240px);aspect-ratio:1}
+.ra-qr__marco i{position:absolute;width:34px;height:34px;border:4px solid #fff;filter:drop-shadow(0 2px 6px #0006)}
+.ra-qr__marco i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.ra-qr__marco i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.ra-qr__marco i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.ra-qr__marco i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.ra-qr__linea{position:absolute;left:10%;right:10%;top:10%;height:2px;border-radius:2px;background:var(--orange);box-shadow:0 0 12px var(--orange);animation:linea 2.6s ease-in-out infinite}
+@keyframes linea{50%{top:88%}}
+.ra-qr p{margin:0;max-width:min(86%,340px);padding:10px 18px;border-radius:var(--r2);background:#1c1830b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:650;font-size:15px;line-height:1.35;text-align:center}
+/* Reto: pantalla bloqueada hasta acertar */
+.con-reto .velo>p,.con-reto #etiqueta{display:none!important}
+@keyframes sacude{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* Ordenador: botones del profe y QR en pantalla */
+.en-movil .profe{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.en-movil .profe .btn{display:inline-flex;align-items:center;padding:0 16px;color:var(--oscuro);text-decoration:none;font-size:14px;background:#fff}
+.qrs{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:#15112ae6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.qrs__caja{width:min(1100px,100%);max-height:100%;overflow:auto;padding:22px;border-radius:26px;background:#fff}
+.qrs header{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:16px}
+.qrs h2{margin:0;font:800 24px/1.2 var(--titulo);color:var(--oscuro)}.qrs header p{margin:0;grid-row:2;color:var(--muted)}
+.qrs header .btn{grid-row:1/3;width:44px;padding:0}
+.qrs__lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.qrs__una{margin:0;padding:14px;border-radius:18px;background:#f6f3fc;text-align:center}
+.qrs__una canvas{width:100%;max-width:220px;border-radius:10px}
+.qrs__una figcaption{display:grid;gap:2px;margin-top:8px}.qrs__una b{color:var(--oscuro)}.qrs__una span{font-size:13px;color:var(--muted)}.qrs__una small{font-size:12px;color:#5a3d1e}
+.ra-carga i{background:linear-gradient(90deg,var(--morado),#ad94e6)}
+.con-reto .mandos{visibility:hidden}
+/* ===== Reto y pistas: una conversación con Dualito, no un formulario (elegido por los jueces) ===== */
+/* La pista es una etiqueta de envío de verdad: papel, cabecera, números en monoespaciada y código de barras */
+.ticket{position:relative;display:grid;gap:1px;padding:10px 14px 12px;border-radius:12px;background:#fffdf8;color:#2b2a30;text-align:left;font:600 13px/1.35 var(--texto);box-shadow:0 16px 34px -16px #0d0a1fcc,inset 0 0 0 1px #1c1c1f14}
+.ticket b{display:block;margin:0 0 5px;padding-bottom:6px;border-bottom:1.5px dashed #1c1c1f26;font:800 10.5px/1.2 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:#c96a22}
+.ticket span{display:block}
+.ticket .num{white-space:nowrap;font:700 15px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:var(--oscuro)}
+.ticket:after{content:"";display:block;height:24px;margin-top:8px;opacity:.85;background:repeating-linear-gradient(90deg,#1c1c1f 0 2px,#0000 2px 4px,#1c1c1f 4px 5px,#0000 5px 8px,#1c1c1f 8px 11px,#0000 11px 12px,#1c1c1f 12px 13px,#0000 13px 16px,#1c1c1f 16px 17px,#0000 17px 19px,#1c1c1f 19px 22px,#0000 22px 25px)}
+/* Las pistas de la cámara (pequeña arriba, grande con Alberto) usan la misma etiqueta */
+.etiqueta:not(.etiqueta--grande){padding:0;background:none;box-shadow:none}
+.etiqueta .ticket{font-size:11.5px}.etiqueta .ticket .num{font-size:12px}.etiqueta .ticket b{font-size:9.5px}.etiqueta .ticket:after{height:14px}
+.etiqueta--grande>.ticket{padding:12px 16px 14px;background:#fffdf8;box-shadow:0 16px 34px -16px #0d0a1fcc,inset 0 0 0 1px #1c1c1f14;font-size:15px}
+.etiqueta--grande .ticket .num{font-size:17px}.etiqueta--grande .ticket b{font-size:11px}.etiqueta--grande .ticket:after{height:24px}
+
+/* El reto ocupa el cuadro sobre la cámara apagada: bocadillo de Dualito, etiqueta con huecos y candado */
+.reto{position:absolute;z-index:7;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:18px 16px;overflow:auto;animation:sube .45s var(--suave)}
+.reto>*{width:100%;max-width:340px}
+.reto.mal .reto__pistas,.reto.mal .reto__cajas{animation:sacude .4s}
+.reto__dice{display:flex;align-items:flex-end;gap:10px}
+.reto__cara{flex:none;width:46px;height:37px;filter:drop-shadow(0 0 8px #3f86f299) drop-shadow(0 0 10px #f2701c66)}
+.reto__dice p{position:relative;margin:0;padding:10px 14px 11px;border-radius:20px 20px 20px 6px;background:#fff;box-shadow:0 12px 30px -12px #0d0a1f99;font:600 16px/1.3 var(--texto);color:var(--text);animation:sale .45s var(--suave) both;transform-origin:0 100%}
+.reto__dice small{display:block;margin-bottom:3px;font:800 10.5px/1.2 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:var(--morado)}
+.reto__pistas .ticket{padding:14px 18px 16px;transform:rotate(-1.2deg);font-size:14px}
+.reto__txt{margin:0;text-align:center;font-size:13.5px;font-weight:550;line-height:1.35;color:#ffffffcc}
+.reto__clave{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+/* Casillas: en la línea de la etiqueta que tiene los «?» o, si no la hay, en fila bajo la etiqueta */
+.reto__cajas{display:flex;gap:8px}
+.reto i{display:grid;place-items:center;width:54px;height:64px;border-radius:16px;background:#fff4e6;box-shadow:inset 0 0 0 2px var(--orange);font:800 32px/1 ui-monospace,Menlo,monospace;font-style:normal;color:var(--oscuro);transition:box-shadow .2s,background .2s,transform .2s var(--suave)}
+.reto i.lleno{transform:scale(1.04)}
+.reto i.toca{box-shadow:inset 0 0 0 3px var(--orange),0 0 0 4px #ef8a3c40}
+.reto i.toca:after{content:"";width:2.5px;height:60%;border-radius:2px;background:var(--orange);animation:parpadea 1s steps(1) infinite}
+@keyframes parpadea{50%{opacity:0}}
+.reto:not(.abierto) .reto__clave:not(:has(.lleno)) i:not(.toca),.reto:not(.abierto) .hueco:not(:has(.lleno)) i:not(.toca){animation:late 1.6s ease-in-out infinite}
+.ticket .hueco{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:16px}
+.ticket .hueco i{width:40px;height:50px;border-radius:10px;font-size:26px}
+.reto__candado{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--rp);background:#ffffff26;box-shadow:inset 0 0 0 1.5px #ffffff4d;font-size:16px;color:#fff;transition:background .3s}
+.reto__candado:after{content:"Bloqueado";font:650 13.5px/1 var(--texto)}
+.reto input{position:absolute;left:50%;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
+.reto.abierto i{background:#e4efe2;box-shadow:inset 0 0 0 2px #4f7350;color:#2f5130}
+.reto.abierto .reto__candado{background:#4f7350;box-shadow:none;animation:sale .45s var(--suave)}
+.reto.abierto .reto__candado:after{content:"Abierto"}
+/* Tablet: un poco más grande */
+@media (min-width:600px){.reto{gap:20px}.reto>*{max-width:440px}.reto__dice p{font-size:19px}.reto__cara{width:56px;height:45px}.ticket{font-size:15px}.reto__pistas .ticket{font-size:16px;padding:18px 22px 20px}.ticket .num{font-size:19px}.ticket .hueco{font-size:20px}.ticket .hueco i{width:50px;height:60px;font-size:32px}.reto__txt{font-size:15px}}
+/* Ordenador: «Preparar la ruta» (sitios de cada QR, pegatinas en PDF y QR en pantalla) */
+.prep{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:24px;background:#15112ad9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:sale .35s var(--suave)}
+.prep__caja{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:12px;width:min(760px,100%);max-height:100%;padding:24px;border-radius:var(--r3);background:#fff;box-shadow:0 30px 80px -30px #000c}
+.prep header{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.prep h2{margin:0;font:800 26px/1.15 var(--titulo);letter-spacing:-.5px;color:var(--oscuro)}.prep header p{margin:0;grid-row:2;color:var(--muted);max-width:56ch}
+.prep header .btn{grid-row:1/3;align-self:start;width:44px;height:44px;padding:0}
+.prep__salida{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border-radius:16px;background:#fdf1e6;color:#5a3d1e;font-size:14px}
+.prep__salida span{padding:4px 10px;border-radius:var(--rp);background:var(--orange);color:#fff;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.prep__salida b{flex:1;font-weight:650}.prep__salida small{color:#8a6a4a}
+.prep__lista{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;margin:0;padding:2px;list-style:none;overflow:auto}
+.prep__lista li{display:flex;align-items:center;gap:8px}
+.prep__n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--oscuro);color:#fff;font:800 16px/1 var(--titulo)}
+.prep__lista input{flex:1;min-width:0;height:40px;padding:0 12px;border:0;border-radius:12px;background:#f6f3fc;box-shadow:inset 0 0 0 1px var(--line);font:500 14px var(--texto);color:var(--text)}
+.prep__lista input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--morado);background:#fff}
+.prep__lista .cambiado input{background:#efe9fb;box-shadow:inset 0 0 0 1.5px #b9a6ea;font-weight:650;color:var(--oscuro)}.prep__lista .cambiado .prep__n{background:var(--morado)}
+.prep__nota{margin:0;font-size:13px;color:var(--muted)}.prep__nota button{background:none;padding:0;color:var(--morado);font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.prep footer{display:flex;flex-wrap:wrap;gap:10px}.prep footer .btn{padding:0 22px;font-size:15px;min-height:48px}.prep footer .oscuro{background:var(--oscuro)}
+.qrs__una small{white-space:pre-line}
+@media(max-width:640px){.prep__lista{grid-template-columns:1fr}}
+/* Minijuegos de desbloqueo (escape room): sobre el cuadro apagado, piezas blancas y grandes, un solo gesto (tocar) */
+.reto.con-juego{justify-content:flex-start;padding-top:22px}
+.jg{display:flex;flex-direction:column;align-items:center;gap:12px}
+.jg button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+.jg-mal{animation:sacude .4s}
+.jg-tit{margin:0;font:800 11px/1.2 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:#ffffffb3}
+.jg-cuenta{display:flex;gap:6px;margin:0}.jg-cuenta span{width:22px;height:6px;border-radius:3px;background:#ffffff40;transition:background .3s}.jg-cuenta span.ya{background:var(--orange)}
+/* Ordenar */
+.jg-hueco{display:flex;gap:5px;width:100%;padding:10px;border-radius:18px;background:#fff;box-shadow:0 12px 30px -14px #0d0a1f}
+.jg-slot{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;border-radius:11px;background:#f3f0fa;box-shadow:inset 0 0 0 1.5px #7b5fc733;transition:.25s}
+.jg-slot.toca{box-shadow:inset 0 0 0 2.5px var(--orange);animation:late 1.4s ease-in-out infinite}
+.jg-slot.lleno{background:#fff4e6;box-shadow:inset 0 0 0 2px var(--orange);animation:sale .35s var(--suave)}
+.jg-slot b,.jg-pieza b{font:800 16px/1 ui-monospace,Menlo,monospace;color:var(--text);word-break:break-all;text-align:center}
+.jg-slot small,.jg-pieza small{font:650 9.5px/1.15 var(--texto);color:var(--muted);text-align:center}
+.jg-piezas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.jg-pieza{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 8px 20px -10px #0d0a1f,inset 0 -3px 0 #7b5fc72e;transition:transform .15s,opacity .3s}
+.jg-pieza:active{transform:scale(.95)}.jg-pieza.puesta{opacity:0;transform:scale(.6);pointer-events:none}
+.jg-pieza.jg-mal{background:#ffe9e3}
+/* Clasifica */
+.jg-carta{display:grid;place-items:center;width:100%;min-height:92px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 14px 30px -14px #0d0a1f;font:700 17px/1.3 var(--texto);text-align:center;color:var(--text)}
+.jg-carta.entra{animation:sube .35s var(--suave)}.jg-carta.fin{background:#e4efe2;color:#2f5130}
+.jg-cubos{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.jg-cubo{height:52px;border-radius:14px;background:#ffffff26;box-shadow:inset 0 0 0 1.5px #ffffff59;font:750 15px/1 var(--texto)!important;color:#fff!important;transition:transform .15s}
+.jg-cubo:active{transform:scale(.96)}.jg-cubo.si{animation:cuboSi .5s}
+@keyframes cuboSi{30%{background:#4f7350;box-shadow:none}}
+/* Parejas */
+.jg-memo{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%}
+.jg-memo__c{position:relative;aspect-ratio:3/4;padding:0;background:none;perspective:600px}
+.jg-memo__c span{position:absolute;inset:0;display:grid;place-items:center;padding:4px;border-radius:12px;backface-visibility:hidden;transition:transform .4s var(--suave)}
+.dorso{background:linear-gradient(150deg,#8f74da,#5a3fae);box-shadow:inset 0 0 0 2px #ffffff40}
+.dorso:after{content:"";width:46%;aspect-ratio:1;border-radius:30%;background:#ffffff26}
+.cara{transform:rotateY(180deg);background:#fff;font:700 11.5px/1.2 var(--texto);color:var(--text);text-align:center;word-break:break-word}
+.cara--a{font:800 15px/1.1 ui-monospace,Menlo,monospace;color:var(--morado)}
+.vuelta .dorso{transform:rotateY(180deg)}.vuelta .cara{transform:none}
+.par .cara{background:#e4efe2;box-shadow:inset 0 0 0 2px #4f7350}
+/* Simón */
+.jg-simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:290px}
+.jg-sim{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1.25;border-radius:22px;color:#fff;box-shadow:inset 0 -5px 0 #0003;transition:transform .12s,filter .2s,opacity .3s}
+.jg-sim svg{width:46%;height:auto}.jg-sim small{font:750 12px/1 var(--texto)}
+.jg-sim--0{background:#e0664f}.jg-sim--1{background:#7b5fc7}.jg-sim--2{background:#3f86f2}.jg-sim--3{background:#ef8a3c}
+.jg-sim:active,.jg-sim.luz{transform:scale(.94);filter:brightness(1.35)}
+.quieto .jg-sim{opacity:.55;pointer-events:none}
+/* Ruedas */
+.jg-ruedas{display:flex;justify-content:center;gap:6px;padding:12px 10px;border-radius:20px;background:linear-gradient(#2e2363,#1a1440);box-shadow:inset 0 0 0 2px #ffffff26,0 14px 30px -12px #000}
+.jg-rueda{display:flex;flex-direction:column;align-items:center;gap:4px}
+.jg-rueda__b{width:44px;height:34px;border-radius:10px;background:#ffffff1f!important;color:#fff!important;font-size:13px!important}
+.jg-rueda__l{display:grid;place-items:center;width:44px;height:56px;border-radius:12px;background:linear-gradient(#fff,#ece7f8 50%,#fff);box-shadow:inset 0 3px 6px #0002,inset 0 -3px 6px #0002;font:800 28px/1 ui-monospace,Menlo,monospace;color:var(--text)}
+.jg-rueda__l.gira{animation:sube .2s}
+.jg--hecho .jg-rueda__l{background:#e4efe2;color:#2f5130}.jg--hecho .jg-rueda__b{opacity:.3}
+@media (min-width:600px){.jg-slot b,.jg-pieza b{font-size:20px}.jg-carta{font-size:20px;min-height:110px}.cara{font-size:14px}.cara--a{font-size:19px}.jg-rueda__l{width:54px;height:66px;font-size:34px}.jg-rueda__b{width:54px}}
+/* Cámara dormida durante los retos: fundido suave a oscuro y vuelta */
+#ra-video,#ra-lienzo{transition:opacity .45s var(--suave),filter .45s}
+.dormida #ra-video,.dormida #ra-lienzo,.dormida .ra-fondo{opacity:0;filter:blur(6px)}
+.camara>canvas.ra-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;transition:opacity .45s var(--suave),filter .45s}
+/* El reto siempre cabe: centrado «seguro» (si sobra contenido, empieza arriba y se desplaza) y versión compacta */
+.reto{justify-content:flex-start}.reto>:first-child{margin-top:auto}.reto>:last-child{margin-bottom:auto}
+.reto>[hidden]{display:none!important}
+.reto.apretado{gap:9px;padding:12px 14px}
+.apretado .reto__dice p{font-size:14px;padding:8px 12px 9px}.apretado .reto__cara{width:38px;height:30px}
+.apretado .reto__pistas .ticket{font-size:12.5px;padding:10px 14px 11px}
+.apretado .reto__txt{font-size:12px}
+.apretado i{width:42px;height:50px;font-size:25px;border-radius:13px}
+.apretado .reto__candado{height:32px;font-size:14px}
+.apretado .jg-sim{aspect-ratio:1.6}.apretado .jg-carta{min-height:70px;font-size:15px}
+.muy-apretado .reto__candado{display:none}
+.muy-apretado .reto__txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.apretado .reto__pistas .ticket:after{height:14px;margin-top:5px}.muy-apretado .reto__pistas .ticket:after{display:none}
+/* Foto con Dualito: botón redondo abajo a la derecha y destello */
+.ra-foto{position:absolute;z-index:4;right:12px;bottom:12px;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;background:#fffffff2;color:var(--oscuro)}
+.ra-foto svg{width:26px;height:26px}
+.ra-flash{position:absolute;z-index:8;inset:0;background:#fff;pointer-events:none;animation:flash .55s ease-out forwards}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+.con-reto .ra-foto{display:none}
+/* Fotomatón: poses en fila arriba, foto grande abajo en el centro */
+.ra-poses{position:absolute;z-index:4;left:10px;right:10px;top:62px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ra-poses button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:50px;padding:6px 6px 5px;border:0;border-radius:14px;background:#ffffffe0;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px #0006}
+.ra-poses small{font:700 9.5px/1.1 var(--texto);color:var(--oscuro)}
+.ra-poses button.on{background:var(--morado)}.ra-poses button.on small{color:#fff}
+.fotomaton .ra-foto{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:68px;height:68px;box-shadow:0 0 0 5px #ffffff66}
+.fotomaton .ra-foto svg{width:32px;height:32px}
+.fotomaton .ra-sigue{bottom:96px}
+.fotomaton .ra-poses{top:auto;bottom:98px}
+.fotomaton .ra-sigue{bottom:auto;top:112px}
+
+/* Truco del profe: solución del reto */
+.reto__sol{margin:.4rem 0 0;padding:.35rem .7rem;border-radius:99px;background:#2e2363;color:#fff;font:600 .85rem/1.3 "Inter Variable",Inter,sans-serif;text-align:center}
+
+/* Retos a pantalla completa: sin el bloque de Alberto; su frase y los botones, abajo dentro del reto */
+.reto-pleno .panel{display:none!important}
+.reto-pleno .raiz{grid-template-rows:auto minmax(0,1fr)}
+.reto__pie{display:none}
+.reto-pleno .reto__pie{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:auto;padding-top:10px}
+.reto__alb{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 6px;border-radius:16px;background:#ffffffe6;color:#2a2a2f;font:500 .86rem/1.3 "Inter Variable",Inter,sans-serif;text-align:left}
+.reto__alb .cara{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#efeaf8;flex:none;position:relative}.reto__alb .cara img{position:absolute;left:50%;top:3px;height:250%;transform:translateX(-50%)}
+.reto__alb:has(#reto-alb-txt:empty){display:none}
+.reto-pleno .reto>.reto__pie{margin-bottom:0}
+.reto__pasos{display:flex;gap:8px}.reto__pasos #reto-sig{flex:1}
+.reto__pasos #reto-atras{flex:none;width:52px;padding:0}
+.reto-pleno .reto__alb{display:none!important}
+
+/* Teclado propio del reto (el del móvil no se abre) */
+.teclado{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;max-width:340px}
+.teclado.con-letras{grid-template-columns:repeat(6,1fr)}
+.teclado button{height:42px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font:700 18px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif;box-shadow:inset 0 0 0 1px #ffffff2e;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.teclado button:active{background:#ef8a3c;transform:scale(.96)}
+.teclado .borra{background:#ffffff10;font-size:16px}
+.apretado .teclado button{height:36px}.muy-apretado .teclado button{height:32px;font-size:16px}
+.reto__clave input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+
+/* Mientras arranca el seguimiento: la cara de Dualito mirando a todos lados, con su barra de carga */
+.ra-despierta{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:radial-gradient(60% 45% at 20% 10%,#e4dafb,transparent),radial-gradient(50% 40% at 90% 90%,#fde3cf,transparent),#f3f0fa;color:var(--oscuro)}
+.ra-despierta[hidden]{display:none}
+.ra-despierta__cara{width:150px;height:104px;border-radius:52px;background:#211c18;box-shadow:0 0 0 10px #fff,0 18px 40px -12px #2e236355;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ra-despierta__ojos{display:flex;gap:30px;animation:mira 5.6s infinite var(--suave)}
+.ra-despierta__ojos i{width:18px;height:40px;border-radius:9px;background:#9fd3ff;box-shadow:0 0 14px #9fd3ffaa;animation:parpadeo 3.1s infinite}
+.ra-despierta__ojos i+i{background:#ffc79a;box-shadow:0 0 14px #ffc79aaa}
+@keyframes parpadeo{0%,40%,46%,84%,90%,100%{transform:scaleY(1)}43%,87%{transform:scaleY(.08)}}
+@keyframes mira{0%,8%{transform:translate(0,0)}16%,28%{transform:translate(-22px,-4px)}36%,46%{transform:translate(20px,-8px)}54%,64%{transform:translate(14px,12px)}72%,82%{transform:translate(-16px,10px)}90%,100%{transform:translate(0,0)}}
+.ra-despierta p{margin:0;font:700 20px/1.3 var(--titulo);max-width:280px}
+.ra-despierta__carga{width:min(240px,70%);height:10px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #2e23631a,0 6px 16px -8px #2e236340;overflow:hidden}
+.ra-despierta__carga b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--morado),var(--orange));transition:width .25s linear}
+@media (prefers-reduced-motion:reduce){.ra-despierta__ojos,.ra-despierta__ojos i{animation:none}}
+
+/* El motor de seguimiento pone al lienzo un ancho en píxeles propio: se le obliga a llenar el cuadro, ni más ni menos */
+.ra-lienzo canvas{width:100%!important;height:100%!important}
+
+/* Coger lo que enseña Dualito: aparece encima del objeto cuando estás cerca; se mantiene pulsado y el aro se llena */
+.ra-coger{position:absolute;z-index:5;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;animation:coger-sale .35s var(--suave) both}
+.ra-coger:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,#ffd9a8cc 0,#ef8a3c55 45%,#ef8a3c00 70%);animation:coger-brillo 1.4s ease-in-out infinite}
+.ra-coger__aro{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--p,0) * 1turn),#ffffffb3 0);-webkit-mask:radial-gradient(circle,transparent 0 57%,#000 59%);mask:radial-gradient(circle,transparent 0 57%,#000 59%);box-shadow:0 8px 24px -8px #2e236399}
+.ra-coger__dedo{position:absolute;inset:13px;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:30px;line-height:1;box-shadow:inset 0 -3px 0 #0000000f;transition:transform .2s var(--suave)}
+.ra-coger b{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:var(--oscuro);color:#fff;font:700 13px/1.1 var(--texto);white-space:nowrap;box-shadow:0 8px 20px -8px #0008}
+.ra-coger.pulsando .ra-coger__dedo{transform:scale(.88)}
+.ra-coger.pulsando:before{animation-duration:.5s}
+@keyframes coger-sale{from{opacity:0;transform:scale(.6)}}
+@keyframes coger-brillo{50%{transform:scale(1.15);opacity:.65}}
+/* Bocadillo de Dualito en la cámara: blanco del todo, se desliza (no salta) y el texto nuevo entra suave */
+.con-camara .dice{background:#fff;opacity:1;transition:opacity .25s var(--suave);will-change:left,top}
+.con-camara .dice.lejos,.con-camara .dice.tapado{opacity:0;pointer-events:none}
+.con-camara .dice:after{right:auto;left:var(--cola,70%);margin-left:-10px}
+/* Bocadillo al lado de Dualito (cuando arriba no cabe) o debajo de sus pies: la colita apunta hacia él */
+.con-camara .dice.lado-d:after{left:-9px;margin-left:0;top:var(--colaY,50%);bottom:auto;margin-top:-10px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.con-camara .dice.lado-i:after{left:auto;right:-9px;margin-left:0;top:var(--colaY,50%);bottom:auto;margin-top:-10px;border:10px solid transparent;border-left-color:#fff;border-right:0}
+.con-camara .dice.debajo:after{top:-9px;bottom:auto;border:10px solid transparent;border-bottom-color:#fff;border-top:0}
+.dice__t{display:block;animation:dice-texto .3s var(--suave) both}
+@keyframes dice-texto{from{opacity:0;transform:translateY(4px)}}
+
+/* Portada: la misma cara de Dualito que en «Conectando con Dualito» (ojos que miran y parpadean), en pequeño */
+div.ico-portada{position:relative;width:90px;height:63px;margin-bottom:18px;filter:none}
+div.ico-portada .ra-despierta__cara{position:absolute;left:0;top:0;transform:scale(.6);transform-origin:0 0;box-shadow:0 0 0 10px #fff,0 0 26px 10px #3f86f240,0 0 34px 14px #f2701c30}
+
+/* Bocadillo de Dualito: el dato de la ruta (sitio, letra, producto), aparte de lo que dice */
+.dice__dato{display:block;width:fit-content;margin-top:6px;padding:3px 10px;border-radius:99px;background:#efe9fb;color:var(--morado);font:750 13.5px/1.3 var(--texto)}
+
+/* Reto acertado: la letra ocupa el hueco del teclado (no mueve nada) y «Siguiente» late */
+#reto-teclado,#reto-juego{position:relative}
+.teclado.hecho button{visibility:hidden}
+.reto__ok{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 18px;border-radius:20px;background:#f4efff;color:var(--oscuro);text-align:left;animation:okEntra .4s var(--suave) both}
+.reto__ok[hidden]{display:none}
+#reto-juego>.reto__ok{inset:auto 0 0;min-height:88px}
+.reto__ok-letra{display:none}
+.reto__ok.con-letra .reto__ok-letra{display:grid;place-items:center;flex:none;width:72px;height:80px;border-radius:16px;background:#2e2363;color:#fff;font:800 46px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif}
+.reto__ok>div{display:grid;gap:4px;min-width:0}
+.reto__ok b{font:800 20px/1.15 "Bricolage Grotesque Variable","Inter Variable",sans-serif;letter-spacing:-.01em;color:#2e2363}
+.reto__ok span:not(.reto__ok-letra){font:550 14px/1.35 "Inter Variable",Inter,sans-serif;color:#4a4560}
+.reto__ok span:empty{display:none}
+@keyframes okEntra{from{opacity:0}}
+#reto-sig.brilla,#sig.brilla{background:var(--orange);color:#fff;animation:brillaSig 1.6s ease-in-out infinite}
+@keyframes brillaSig{0%,100%{box-shadow:0 0 0 0 #ef8a3c80}55%{box-shadow:0 0 0 10px #ef8a3c00}}
+/* Candado: icono de verdad, sin emojis ni «check» */
+.reto__candado svg{width:17px;height:17px}
+.reto.abierto .reto__candado{animation:none}
+/* Botón atrás: flecha centrada y de buen tamaño */
+#atras,#reto-atras{display:grid;place-items:center;padding:0}
+.flecha{width:22px;height:22px;display:block}
+
+/* Cabecera: como antes (texto suave y barra lila), con la estación y la tarjeta para que el profe sepa dónde va cada pareja */
+.pista.puntos b{display:none}
+.donde #n-sub{display:block;margin-top:3px;font:500 10.5px/1.2 var(--texto);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.donde #n-sub[hidden]{display:none}
+.donde #n{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.donde .pista{margin-left:auto;margin-right:auto}
+
+/* Portada: empezar de cero y aviso de iPhone */
+.de-cero{margin-top:12px;padding:8px 16px;border:0;border-radius:99px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff40;color:#fff;font:700 14px/1.2 var(--texto);cursor:pointer}
+.pc .pc__txt{margin:-4px 0 10px;font:500 15px/1.4 var(--texto);color:#ffffffd9}
+.a-inicio{position:relative;display:flex;align-items:center;gap:12px;max-width:320px;margin:16px auto 0;padding:11px 34px 11px 11px;border-radius:18px;background:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff40;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left;animation:sale .5s var(--suave) both}
+.a-inicio[hidden]{display:none}
+.a-inicio img{flex:none;width:48px;height:48px;border-radius:12px;box-shadow:0 6px 14px -6px #0008}
+.a-inicio>div{display:grid;gap:3px}
+.a-inicio>div>b{font:750 15px/1.2 var(--texto)}
+.a-inicio span{font:500 13px/1.4 var(--texto);color:#ffffffe6}.a-inicio span b{font-weight:700}
+.a-inicio svg{width:15px;height:15px;vertical-align:-2px}
+.a-inicio small{font:600 11.5px/1.3 var(--texto);letter-spacing:0;text-transform:none;color:#ffffffb3}
+.a-inicio button{position:absolute;right:7px;top:7px;width:24px;height:24px;border:0;border-radius:50%;background:#ffffff26;color:inherit;font-size:11px;cursor:pointer}
+#cam{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* Candado: solo un icono junto a las casillas (sin píldora que parezca botón) */
+.reto__candado{height:26px;padding:0;background:none!important;box-shadow:none!important;color:#ffffff99}
+.reto__candado:after,.reto.abierto .reto__candado:after{content:none}
+.reto.abierto .reto__candado{color:#9fd19a}
+.reto__candado svg{width:22px;height:22px}
+/* Atrás dentro del reto: secundario, oscuro como el teclado, flecha blanca */
+#reto-atras{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}
+/* Cabecera legible para el profe */
+.donde #n{font:700 14px/1.2 var(--texto);color:var(--oscuro)}
+.donde #n-sub{font:600 12px/1.2 var(--texto);color:#4a4560}
+.donde .pista{width:120px}
+.donde #n-sub{max-width:58vw}
+
+/* Siguiente: más grande y claro (sin flecha) */
+#sig,#reto-sig{font:750 17px/1 "Bricolage Grotesque Variable","Inter Variable",sans-serif;letter-spacing:-.01em;min-height:52px}
+#reto-atras{min-height:52px;width:56px!important}
+.reto__ok{flex-direction:column;gap:4px;text-align:center}
+.reto__ok b{font-size:24px;color:#4f7350}
+.donde #n{font-size:15px}
+/* Portada más visual: en el ordenador, solo el icono del móvil, «Ábrelo en el móvil» y el QR (sin frases) */
+.en-movil .en-movil__tit{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font:700 22px/1.2 var(--titulo);color:#fff}
+.en-movil__tit svg{width:26px;height:26px;color:#ffb070}
+/* «Toca para seguir»: un dedo que toca (en vez del círculo), y sin «Mover» (Dualito ya se coloca solo en la tarjeta) */
+.ra-mover{display:none!important}
+.ra-sigue__dedo{width:22px;height:22px;flex:none;color:#fff;animation:dedoToca 1.4s ease-in-out infinite;transform-origin:50% 80%}
+.ra-sigue__onda{animation:ondaToca 1.4s ease-out infinite;transform-origin:9px 5px}
+@keyframes dedoToca{0%,100%{transform:translateY(0)}40%{transform:translateY(2px) scale(.94)}}
+@keyframes ondaToca{0%,30%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.ra-sigue__dedo,.ra-sigue__onda{animation:none}}
+/* Aire entre «La clase, en tres dimensiones» y Cubic Lab */
+.portada .ante{margin-bottom:12px}
+html.escritorio .portada .ante{margin-bottom:8px}
+/* La pista cogida vuela desde Dualito hasta la pantalla (grande y de frente) */
+.ra-vuela{position:absolute;z-index:7;pointer-events:none;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.9,.25,1.15),opacity .4s;filter:drop-shadow(0 18px 40px #0008)}
+.ra-vuela img{display:block;width:100%;height:auto}
+.ra-vuela.en-pantalla{transform:none!important}
+.ra-vuela.fuera{opacity:0}
+@media (prefers-reduced-motion:reduce){.ra-vuela{transition:opacity .3s}}
+/* ===== Altavoz (arriba, junto a pantalla completa): con o sin sonido ===== */
+.barra__der{justify-self:end;display:flex;gap:6px;align-items:center}
+.barra__der .salir{justify-self:auto}
+.altavoz{background:#ffffffbf}
+.altavoz svg{width:21px;height:21px;fill:none;stroke:var(--oscuro);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;color:var(--oscuro)}
+.altavoz.mudo{background:#ece8f6}.altavoz.mudo svg{stroke:#8b86a0;color:#8b86a0}
+/* ===== Aciertos y fallos: verde con ✓, rojo con ✕ y movimiento (el color nunca va solo) ===== */
+:root{--bien:#3f7a45;--bien-f:#e1f1df;--mal:#c8432b;--mal-f:#ffe3dc}
+/* Reto de código: casillas rojas con ✕ al fallar, verdes al acertar */
+.reto.mal i{background:var(--mal-f);box-shadow:inset 0 0 0 2.5px var(--mal);color:var(--mal)}
+.reto.abierto i{background:var(--bien-f);box-shadow:inset 0 0 0 2.5px var(--bien);color:#2f5130}
+/* Aviso flotante del fallo: «✕ No es correcto · +10 s» */
+.reto__marca{position:absolute;z-index:6;top:10px;left:50%;width:auto!important;max-width:none!important;margin:0;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--mal);color:#fff;font:750 14px/1 var(--texto);white-space:nowrap;box-shadow:0 10px 24px -8px #0008;opacity:0;transform:translate(-50%,-14px) scale(.9);pointer-events:none;transition:opacity .2s,transform .3s var(--suave)}
+.reto__marca b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--mal);font-size:14px}
+.reto__marca.sale{opacity:1;transform:translate(-50%,0) scale(1)}
+/* Tiempo que llevan sumado por fallos */
+.reto__penal{position:absolute;z-index:5;top:10px;right:10px;width:auto!important;padding:5px 10px;border-radius:999px;background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #ffffff40;color:#ffd7c9;font:750 12px/1 var(--texto)}
+/* Minijuegos: la pieza que se toca dice si estaba bien o mal */
+.jg-mal{animation:sacude .4s}
+.jg-pieza.jg-mal,.jg-carta.jg-mal{background:var(--mal-f)!important;box-shadow:inset 0 0 0 2.5px var(--mal)!important;color:var(--mal)}
+.jg-cubo.jg-mal{background:var(--mal)!important;box-shadow:none!important}
+.jg-carta.jg-bien{background:var(--bien-f);box-shadow:inset 0 0 0 2.5px var(--bien);color:#2f5130;transform:scale(.97);transition:transform .2s,background .2s}
+.jg-cubo.jg-bien{background:var(--bien)!important;box-shadow:none!important;animation:none}
+.jg-pieza,.jg-cubo,.jg-carta,.jg-slot,.jg-sim,.jg-memo__c{position:relative}
+.jg-mal:after,.jg-bien:after,.jg-slot.lleno:after,.par:after,.nopar:after{content:"✓";position:absolute;z-index:2;top:-7px;right:-7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bien);color:#fff;font:800 13px/1 var(--texto);box-shadow:0 2px 6px #0004;animation:sale .3s var(--suave)}
+.jg-mal:after,.nopar:after{content:"✕";background:var(--mal)}
+.jg-simon.jg-mal:after,.jg-slot.lleno:after{top:3px;right:3px;width:16px;height:16px;font-size:10px}
+.jg-simon.jg-mal:after{content:none}
+.jg-slot.lleno{background:var(--bien-f);box-shadow:inset 0 0 0 2px var(--bien)}
+.jg-cuenta span.ya{background:#7fc486}
+.par .cara{background:var(--bien-f);box-shadow:inset 0 0 0 2.5px var(--bien)}
+.nopar .cara{background:var(--mal-f);box-shadow:inset 0 0 0 2.5px var(--mal)}
+.nopar{animation:sacude .4s}
+.jg-sim.jg-bien{box-shadow:inset 0 -5px 0 #0003,0 0 0 4px #7fc486}
+.jg-sim.jg-mal{box-shadow:inset 0 -5px 0 #0003,0 0 0 4px var(--mal);filter:saturate(.6)}
+/* ===== Control de calidad (castigo tras varios fallos seguidos) ===== */
+.castigo{position:absolute!important;z-index:9;inset:0;max-width:none!important;display:grid;place-items:center;padding:16px;background:#1a1440e6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:sube .35s var(--suave)}
+.castigo__caja{width:100%;max-width:340px;display:grid;gap:10px;padding:18px 16px;border-radius:22px;background:#fff;color:var(--text);text-align:center;box-shadow:0 20px 50px -14px #000a}
+.castigo__caja p{margin:0}
+.castigo__tit{font:800 20px/1.1 var(--titulo);color:var(--oscuro);cursor:default;-webkit-user-select:none;user-select:none}
+.castigo__txt{font-size:13.5px;color:var(--muted)}
+.castigo__puntos{display:flex;justify-content:center;gap:8px}
+.castigo__puntos span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eee9f8;box-shadow:inset 0 0 0 2px #d6cdee;color:#fff;font:800 13px/1 var(--texto)}
+.castigo__puntos span.ya{background:var(--bien);box-shadow:none}
+.castigo__p{font:700 16.5px/1.3 var(--texto);padding:4px 0}
+.castigo__ops{display:grid;gap:8px}
+.castigo__op{min-height:50px;padding:8px 12px;border-radius:14px;background:#f3effc;box-shadow:inset 0 0 0 1.5px #cdbdf0;font-weight:650;font-size:15px}
+.castigo__op.si{background:var(--bien);box-shadow:none;color:#fff}.castigo__op.si:before{content:"✓  "}
+.castigo__op.no{background:var(--mal-f);box-shadow:inset 0 0 0 2px var(--mal);color:var(--mal);animation:sacude .4s}.castigo__op.no:before{content:"✕  "}
+.castigo__op:disabled:not(.si):not(.no){opacity:.45}
+.castigo__por{min-height:1.3em;font:600 13.5px/1.35 var(--texto);color:var(--oscuro)}
