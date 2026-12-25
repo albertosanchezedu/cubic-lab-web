@@ -490,6 +490,10 @@ html.escritorio .portada .ico-portada{margin-bottom:16px}
 .con-camara .dice{background:#fff;opacity:1;transition:opacity .25s var(--suave);will-change:left,top}
 .con-camara .dice.lejos,.con-camara .dice.tapado{opacity:0;pointer-events:none}
 .con-camara .dice:after{right:auto;left:var(--cola,70%);margin-left:-10px}
+/* Bocadillo al lado de Dualito (cuando arriba no cabe) o debajo de sus pies: la colita apunta hacia él */
+.con-camara .dice.lado-d:after{left:-9px;margin-left:0;top:var(--colaY,50%);bottom:auto;margin-top:-10px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.con-camara .dice.lado-i:after{left:auto;right:-9px;margin-left:0;top:var(--colaY,50%);bottom:auto;margin-top:-10px;border:10px solid transparent;border-left-color:#fff;border-right:0}
+.con-camara .dice.debajo:after{top:-9px;bottom:auto;border:10px solid transparent;border-bottom-color:#fff;border-top:0}
 .dice__t{display:block;animation:dice-texto .3s var(--suave) both}
 @keyframes dice-texto{from{opacity:0;transform:translateY(4px)}}
 
