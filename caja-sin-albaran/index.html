@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <script>/* Sin la barra final, el navegador busca los archivos en la carpeta de arriba: se la ponemos */ if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* Abierta como app (pantalla de inicio): se entra siempre por el escáner común; desde él, ya se queda aquí */ try{var sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(sa&&!sessionStorage.getItem("cubiclab-app"))location.replace("../escaner/");else sessionStorage.setItem("cubiclab-app","1")}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2e2363">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cubic Lab">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Cubic Lab · La caja sin albarán</title>
 <link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=my0pj06e">
+<link rel="stylesheet" href="estilo.css?v=my2e9twr">
+
 </head>
 <body>
 <div class="fondo"></div>
@@ -18,7 +26,7 @@
   <header class="barra cristal">
     <span class="marca">Cubic Lab</span>
     <span class="donde"><span id="n"></span><span class="pista"><i id="pr"></i></span></span>
-    <button class="btn salir icono-pc" id="salir" aria-label="Pantalla completa"></button>
+    <span class="barra__der"><button class="btn icono-pc altavoz" id="voz" aria-pressed="true" aria-label="Quitar el sonido"></button><button class="btn salir icono-pc" id="salir" aria-label="Pantalla completa"></button></span>
   </header>
   <main class="camara" id="cam">
     <video id="ra-video" playsinline muted autoplay hidden></video>
@@ -26,27 +34,40 @@
     <p class="dice" id="dice" style="margin:0" aria-live="polite" hidden></p>
     <div class="mandos">
       <div class="etiqueta" id="etiqueta-mini" hidden></div>
-      <button class="voz" id="voz" aria-pressed="true"><span class="switch"><i></i></span>Voz</button>
     </div>
     <div class="ra-guia" id="ra-guia" hidden><p id="ra-guia-txt"></p><span class="ra-carga" id="ra-carga" hidden><i id="ra-barra"></i></span></div>
-    <p class="ra-sigue" id="ra-sigue" hidden><span></span>Toca la pantalla para seguir con Dualito</p>
+    <p class="ra-sigue" id="ra-sigue" hidden><svg class="ra-sigue__dedo" viewBox="0 0 24 24" aria-hidden="true"><circle class="ra-sigue__onda" cx="9" cy="5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5v9.2l-1.6-1.5a1.6 1.6 0 0 0-2.3 2.2l4 4.3c.8.9 1.9 1.3 3.1 1.3h2.6a4 4 0 0 0 4-4v-4.2a1.6 1.6 0 0 0-3.2 0v-.6a1.6 1.6 0 0 0-3.2 0v-.5a1.6 1.6 0 0 0-3.2 0" fill="currentColor"/></svg>Toca para seguir</p>
     <button class="btn ra-cerrar" id="ra-cerrar" hidden aria-label="Cerrar la cámara">✕</button>
     <button class="btn ra-mover" id="ra-mover" hidden>✥ Mover</button>
+    <div class="ra-poses" id="ra-poses" hidden><button type="button" data-pose="saluda">👋<small>Saluda</small></button><button type="button" data-pose="feliz">😄<small>Feliz</small></button><button type="button" data-pose="guino">😉<small>Guiño</small></button><button type="button" data-pose="corazon">❤️<small>Corazón</small></button><button type="button" data-pose="sorpresa">😮<small>¡Oh!</small></button><button type="button" data-pose="pensando">🤔<small>Piensa</small></button></div>
+    <button class="btn ra-foto" id="ra-foto" hidden aria-label="Hacer una foto con Dualito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></button>
     <p class="ra-aviso" id="ra-aviso" aria-live="polite" hidden></p>
+    <div class="ra-despierta" id="ra-despierta" hidden><div class="ra-despierta__cara"><span class="ra-despierta__ojos"><i></i><i></i></span></div><p id="ra-despierta-txt">Conectando con Dualito…</p><span class="ra-despierta__carga"><b id="ra-despierta-barra"></b></span></div>
     <div class="ra-escanea" id="ra-escanea" hidden><div class="ra-escanea__dibujo"><span class="mesa"></span><span class="movil"><i></i></span></div><p id="ra-escanea-txt">Apunta a la mesa</p></div>
     <div class="ra-flecha" id="ra-flecha" hidden><span>➜</span><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#fff"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></div>
     <div class="alb-mini" id="alb-mini" hidden><span class="cara"><img id="alb-mini-img" alt=""></span><p id="alb-mini-txt"></p></div>
     <button class="btn oscuro sig-ra" id="sig-ra" hidden>Siguiente →</button>
+    <button class="ra-coger" id="ra-coger" type="button" hidden aria-label="Mantén pulsada la pantalla para cogerlo"><span class="ra-coger__aro"></span><span class="ra-coger__dedo" aria-hidden="true">👆</span><b>Mantén pulsado</b></button>
     <div class="ra-premio" id="ra-premio" hidden><p>¡Pista conseguida!</p></div>
     <div class="ra-toca" id="ra-toca" hidden><span></span>Toca la pantalla para poner a Dualito</div>
     <div class="velo" id="velo" hidden><p><b>Habla Alberto</b> ↓</p><div class="etiqueta etiqueta--grande" id="etiqueta" hidden></div></div>
+    <div class="ra-qr" id="ra-qr" hidden><div class="ra-qr__marco"><i></i><i></i><i></i><i></i><span class="ra-qr__linea"></span></div><p id="ra-qr-txt"></p></div>
+    <section class="reto" id="reto" hidden>
+      <div class="reto__dice"><svg class="reto__cara" viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#fff"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg><p><small id="reto-tit"></small><span id="reto-dice"></span></p></div>
+      <div class="reto__pistas" id="reto-pistas"></div>
+      <p class="reto__txt" id="reto-txt"></p>
+      <div id="reto-juego" hidden></div>
+      <div class="reto__clave"><span class="reto__cajas" id="reto-cajas"></span><span class="reto__candado" id="reto-estado"></span><input id="reto-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="Respuesta"></div>
+      <div class="reto__ok" id="reto-ok" hidden><span class="reto__ok-letra" id="reto-ok-letra"></span><div><b id="reto-ok-tit">¡Correcto!</b><span id="reto-ok-txt"></span></div></div>
+      <div class="reto__pie"><p class="reto__alb" id="reto-alb"><span class="cara"><img id="reto-alb-img" alt=""></span><span id="reto-alb-txt"></span></p><div class="reto__pasos"><button class="btn" id="reto-atras" aria-label="Atrás"><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn oscuro" id="reto-sig"></button></div></div>
+    </section>
     <div class="resp" id="resp" hidden><p>Elige tu respuesta</p><div class="fila" id="fila"></div></div>
   </main>
   <aside class="panel cristal" id="panel">
     <figure class="fig" style="margin:0"><img id="alb" alt="Alberto"></figure>
     <div class="boc" id="boc"><p class="quien">Alberto</p><p id="txt" aria-live="polite"></p><span class="mas" id="mas" hidden></span></div>
     <div class="pasos">
-      <button class="btn" id="atras" aria-label="Atrás">←</button>
+      <button class="btn" id="atras" aria-label="Atrás"><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="btn oscuro" id="sig"></button>
     </div>
   </aside>
@@ -55,29 +76,40 @@
 <section class="portada" id="port">
   <div class="vivo" id="vivo"><i></i><i></i><i></i></div>
   <div class="portada__caja">
-    <svg class="ico-portada" viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#fff"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><g class="mirada"><rect class="ojo" x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect class="ojo" x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></g></svg>
+    <div class="ico-portada" aria-hidden="true"><div class="ra-despierta__cara"><span class="ra-despierta__ojos"><i></i><i></i></span></div></div>
+    <p class="linea">Modo Dualito</p>
     <p class="ante">La clase, en tres dimensiones</p>
     <h1 class="titulo" id="titulo" aria-label="Cubic Lab">Cubic Lab</h1>
     <p class="tema">La caja sin albarán</p>
     <button class="btn" id="ini">Entrar</button>
-    <div class="en-movil" id="en-movil" hidden><div class="qr" id="qr-port"></div><p><b>Ábrelo en el móvil</b>Escanea el código con la cámara del móvil.</p></div>
+    <button class="de-cero" id="de-cero" hidden>Empezar de cero</button>
+    <div class="a-inicio" id="a-inicio" hidden><img src="icono-180.png" alt=""><div><b>Mejor a pantalla completa</b><span>Pulsa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <b>Compartir</b> → <b>Añadir a pantalla de inicio</b> y ábrelo desde el icono.</span><small>No se instala nada · lo borras al terminar</small></div><button aria-label="Cerrar" id="a-inicio-x">✕</button></div>
+    <div class="en-movil" id="en-movil" hidden><div class="qr" id="qr-port"></div><p class="en-movil__tit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ábrelo en el móvil</p><div class="profe"><button class="btn" id="probar" hidden>✦ Preparar la ruta</button></div></div>
   </div>
-  <footer class="pie">Cubic Lab · © Alberto Sánchez Cabanillas<br>Todos los derechos reservados</footer>
+  <footer class="pie">© Alberto Sánchez Cabanillas</footer>
 </section>
 <button type="button" class="ayuda" id="ayuda" aria-label="Información" aria-expanded="false" aria-controls="creditos">?</button>
 <div class="creditos" id="creditos" role="dialog" aria-label="Información" hidden>
-  <span class="creditos__ico"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="13" fill="#f4ede1"/><rect x="5" y="6" width="30" height="20" rx="9" fill="#141218"/><rect x="11.5" y="10" width="5" height="12" rx="2.5" fill="#cde6fc"/><rect x="23.5" y="10" width="5" height="12" rx="2.5" fill="#ffcf9a"/></svg></span>
+  <span class="creditos__ico"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="1" y="1" width="42" height="30" rx="15" fill="#fff" stroke="#2e2363" stroke-width="1.6"/><rect x="4.5" y="4.5" width="35" height="23" rx="11.5" fill="#211c18"/><rect x="15" y="10" width="4.6" height="12" rx="2.3" fill="#9fd3ff"/><rect x="24.4" y="10" width="4.6" height="12" rx="2.3" fill="#ffc79a"/></svg></span>
   <p class="creditos__titulo">Cubic Lab</p>
   <p class="creditos__tema">La caja sin albarán</p>
   <p class="creditos__autor">Creado por <a href="https://albertoideando.com/" target="_blank" rel="noopener">Alberto Sánchez Cabanillas</a><br>Docente de Comercio y Marketing</p>
   <p class="creditos__legal">© El concepto Cubic Lab es propiedad de Alberto Sánchez Cabanillas, quien guarda todos los derechos reservados.<br>Este Cubic Lab de «La caja sin albarán» tiene licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: puedes usarlo en tu aula citando al autor y sin fines comerciales.</p>
 </div>
+<section class="prep" id="prep" role="dialog" aria-labelledby="prep-tit" hidden><div class="prep__caja">
+  <header><h2 id="prep-tit">Preparar la ruta</h2><p>Cada QR ya trae su sitio. Si montas la ruta en otro lugar (el patio, el pasillo…), escribe encima el que quieras.</p><button class="btn" id="prep-cerrar" aria-label="Cerrar">✕</button></header>
+  <p class="prep__salida"><span>Salida</span><b id="prep-salida"></b><small>La tienes tú</small></p>
+  <ol class="prep__lista" id="prep-lista"></ol>
+  <p class="prep__nota" id="prep-nota" hidden>Los sitios cambiados van dentro del QR de salida: el móvil los aprende al escanearlo. <button type="button" id="prep-reset">Volver a los de siempre</button></p>
+  <footer><button class="btn oscuro" id="prep-pdf">⬇ Descargar tarjetas (PDF)</button><button class="btn" id="prep-ver">▦ Ver los QR en pantalla</button></footer>
+</div></section>
+<section class="qrs" id="qrs" hidden><div class="qrs__caja"><header><h2>Los QR de la ruta</h2><p>Escanéalos con el móvil desde la pantalla para probar sin imprimir.</p><button class="btn" id="qrs-cerrar" aria-label="Cerrar">✕</button></header><div class="qrs__lista" id="qrs-lista"></div></div></section>
 <section class="aviso" id="aviso" hidden>
   <small>Cubic Lab</small>
   <h2>Ábrelo en el móvil, en vertical</h2>
   <div class="qr" id="qr"></div>
   <p>Escanea este código con la cámara del móvil.</p>
 </section>
-<script src="app.js?v=my0pj06e"></script>
+<script src="app.js?v=my2e9twr"></script>
 </body>
 </html>

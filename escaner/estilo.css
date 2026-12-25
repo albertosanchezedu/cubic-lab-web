@@ -585,3 +585,54 @@ html.escritorio .portada .ante{margin-bottom:8px}
 .ra-vuela.en-pantalla{transform:none!important}
 .ra-vuela.fuera{opacity:0}
 @media (prefers-reduced-motion:reduce){.ra-vuela{transition:opacity .3s}}
+/* ===== Altavoz (arriba, junto a pantalla completa): con o sin sonido ===== */
+.barra__der{justify-self:end;display:flex;gap:6px;align-items:center}
+.barra__der .salir{justify-self:auto}
+.altavoz{background:#ffffffbf}
+.altavoz svg{width:21px;height:21px;fill:none;stroke:var(--oscuro);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;color:var(--oscuro)}
+.altavoz.mudo{background:#ece8f6}.altavoz.mudo svg{stroke:#8b86a0;color:#8b86a0}
+/* ===== Aciertos y fallos: verde con ✓, rojo con ✕ y movimiento (el color nunca va solo) ===== */
+:root{--bien:#3f7a45;--bien-f:#e1f1df;--mal:#c8432b;--mal-f:#ffe3dc}
+/* Reto de código: casillas rojas con ✕ al fallar, verdes al acertar */
+.reto.mal i{background:var(--mal-f);box-shadow:inset 0 0 0 2.5px var(--mal);color:var(--mal)}
+.reto.abierto i{background:var(--bien-f);box-shadow:inset 0 0 0 2.5px var(--bien);color:#2f5130}
+/* Aviso flotante del fallo: «✕ No es correcto · +10 s» */
+.reto__marca{position:absolute;z-index:6;top:10px;left:50%;width:auto!important;max-width:none!important;margin:0;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--mal);color:#fff;font:750 14px/1 var(--texto);white-space:nowrap;box-shadow:0 10px 24px -8px #0008;opacity:0;transform:translate(-50%,-14px) scale(.9);pointer-events:none;transition:opacity .2s,transform .3s var(--suave)}
+.reto__marca b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--mal);font-size:14px}
+.reto__marca.sale{opacity:1;transform:translate(-50%,0) scale(1)}
+/* Tiempo que llevan sumado por fallos */
+.reto__penal{position:absolute;z-index:5;top:10px;right:10px;width:auto!important;padding:5px 10px;border-radius:999px;background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #ffffff40;color:#ffd7c9;font:750 12px/1 var(--texto)}
+/* Minijuegos: la pieza que se toca dice si estaba bien o mal */
+.jg-mal{animation:sacude .4s}
+.jg-pieza.jg-mal,.jg-carta.jg-mal{background:var(--mal-f)!important;box-shadow:inset 0 0 0 2.5px var(--mal)!important;color:var(--mal)}
+.jg-cubo.jg-mal{background:var(--mal)!important;box-shadow:none!important}
+.jg-carta.jg-bien{background:var(--bien-f);box-shadow:inset 0 0 0 2.5px var(--bien);color:#2f5130;transform:scale(.97);transition:transform .2s,background .2s}
+.jg-cubo.jg-bien{background:var(--bien)!important;box-shadow:none!important;animation:none}
+.jg-pieza,.jg-cubo,.jg-carta,.jg-slot,.jg-sim,.jg-memo__c{position:relative}
+.jg-mal:after,.jg-bien:after,.jg-slot.lleno:after,.par:after,.nopar:after{content:"✓";position:absolute;z-index:2;top:-7px;right:-7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bien);color:#fff;font:800 13px/1 var(--texto);box-shadow:0 2px 6px #0004;animation:sale .3s var(--suave)}
+.jg-mal:after,.nopar:after{content:"✕";background:var(--mal)}
+.jg-simon.jg-mal:after,.jg-slot.lleno:after{top:3px;right:3px;width:16px;height:16px;font-size:10px}
+.jg-simon.jg-mal:after{content:none}
+.jg-slot.lleno{background:var(--bien-f);box-shadow:inset 0 0 0 2px var(--bien)}
+.jg-cuenta span.ya{background:#7fc486}
+.par .cara{background:var(--bien-f);box-shadow:inset 0 0 0 2.5px var(--bien)}
+.nopar .cara{background:var(--mal-f);box-shadow:inset 0 0 0 2.5px var(--mal)}
+.nopar{animation:sacude .4s}
+.jg-sim.jg-bien{box-shadow:inset 0 -5px 0 #0003,0 0 0 4px #7fc486}
+.jg-sim.jg-mal{box-shadow:inset 0 -5px 0 #0003,0 0 0 4px var(--mal);filter:saturate(.6)}
+/* ===== Control de calidad (castigo tras varios fallos seguidos) ===== */
+.castigo{position:absolute!important;z-index:9;inset:0;max-width:none!important;display:grid;place-items:center;padding:16px;background:#1a1440e6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:sube .35s var(--suave)}
+.castigo__caja{width:100%;max-width:340px;display:grid;gap:10px;padding:18px 16px;border-radius:22px;background:#fff;color:var(--text);text-align:center;box-shadow:0 20px 50px -14px #000a}
+.castigo__caja p{margin:0}
+.castigo__tit{font:800 20px/1.1 var(--titulo);color:var(--oscuro);cursor:default;-webkit-user-select:none;user-select:none}
+.castigo__txt{font-size:13.5px;color:var(--muted)}
+.castigo__puntos{display:flex;justify-content:center;gap:8px}
+.castigo__puntos span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eee9f8;box-shadow:inset 0 0 0 2px #d6cdee;color:#fff;font:800 13px/1 var(--texto)}
+.castigo__puntos span.ya{background:var(--bien);box-shadow:none}
+.castigo__p{font:700 16.5px/1.3 var(--texto);padding:4px 0}
+.castigo__ops{display:grid;gap:8px}
+.castigo__op{min-height:50px;padding:8px 12px;border-radius:14px;background:#f3effc;box-shadow:inset 0 0 0 1.5px #cdbdf0;font-weight:650;font-size:15px}
+.castigo__op.si{background:var(--bien);box-shadow:none;color:#fff}.castigo__op.si:before{content:"✓  "}
+.castigo__op.no{background:var(--mal-f);box-shadow:inset 0 0 0 2px var(--mal);color:var(--mal);animation:sacude .4s}.castigo__op.no:before{content:"✕  "}
+.castigo__op:disabled:not(.si):not(.no){opacity:.45}
+.castigo__por{min-height:1.3em;font:600 13.5px/1.35 var(--texto);color:var(--oscuro)}
