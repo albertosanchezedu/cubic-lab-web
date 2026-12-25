@@ -1,0 +1,190 @@
+/* Cubic Lab · Encargos (Modo Dualito): solo lo nuevo, encima de estilo.css (que no cambia).
+   Escena de foto en el visor, marco de cámara, chispas, lupa, chapas, Dualito 3D de la esquina, mapa del archivo,
+   «¡Nuevo apaño!», extras del reto y final. Mismos tokens que el motor (--oscuro, --morado, --orange, --r2, --r3…). */
+
+/* Escena: ocupa el visor; la foto se mueve dentro (relieve) */
+.esc{position:absolute;inset:0;z-index:2;overflow:hidden;background:#2a2440;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:inherit}
+.esc[hidden]{display:none}
+.esc.llega{animation:escLlega .5s var(--suave)}
+@keyframes escLlega{from{opacity:0;filter:blur(6px)}}
+.esc__mueve{position:absolute;inset:0;transform-origin:50% 60%}
+.esc__mueve.kenburns{animation:kenburns 3.5s cubic-bezier(.2,.6,.3,1) both}
+@keyframes kenburns{from{transform:scale(1.08) translate(-10px,6px)}}
+.esc__mueve.dolly{animation:dolly 1.2s var(--suave) both}
+@keyframes dolly{from{transform:scale(1)}to{transform:scale(1.05)}}
+.esc__mueve.dolly .esc__cerca{animation:dollyCerca 1.2s var(--suave) both}
+@keyframes dollyCerca{from{translate:0 30px}}
+.esc__capa{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+.esc__capa img{display:block;pointer-events:none;-webkit-user-drag:none}
+.esc__pinta{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.esc__cerca img{filter:saturate(1.04)}
+.esc[data-fuente=visita] .esc__base img{filter:blur(.6px)}
+.esc.arrastra{cursor:grabbing}
+/* Marco: lo añade el motor encima de la foto (nunca va en la imagen) */
+.esc__marco{position:absolute;inset:0;pointer-events:none;z-index:3}
+.esc__fx{position:absolute;inset:0}
+.esc__fx.vineta{background:radial-gradient(120% 95% at 50% 48%,transparent 58%,#140f28 130%)}
+.esc__fx.scan{background:repeating-linear-gradient(0deg,#0000 0 2px,#14102a 2px 3px);mix-blend-mode:multiply;opacity:.05}
+.esc__rot{position:absolute;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);height:26px;padding:0 11px;border-radius:var(--rp);background:#1c1830a6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:650 11px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esc__rot.arriba{left:50%;top:12px;transform:translateX(-50%)}
+.esc__rot.estas{height:auto;padding:6px 14px;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0;font-size:12.5px;text-align:center;border-radius:16px}
+.esc__rot.estas small{font:650 9.5px/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.esc__rot.abajo-izq{left:10px;bottom:10px}
+.esc__rot.abajo-der{right:10px;bottom:10px;max-width:46%}
+.esc__rot.provisional{background:#fff3;color:#fff;font-size:9.5px;height:20px;padding:0 8px;box-shadow:inset 0 0 0 1px #ffffff55}
+.esc__ruido{position:absolute;inset:0;width:100%;height:100%;z-index:6;opacity:0;pointer-events:none;transition:opacity .12s;image-rendering:pixelated}
+.esc__guia{position:absolute;z-index:6;left:50%;top:56px;transform:translateX(-50%);margin:0;padding:9px 15px;border-radius:var(--rp);background:#1c1830b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:650 13px/1.25 var(--texto);text-align:center;width:max-content;max-width:calc(100% - 40px);pointer-events:none;animation:sube .45s var(--suave)}
+.esc__guia[hidden]{display:none}
+.con-esc .velo{display:none}
+
+/* Chispas: bien visibles (48 px, halo, anillo y destello); las de lupa casi no se ven */
+.chispa{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:2}
+.chispa svg{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;overflow:visible;filter:drop-shadow(0 0 1.5px #5a2600) drop-shadow(0 0 8px #ff8a1c) drop-shadow(0 0 16px #ffb02ecc);animation:ting 2.5s var(--suave) infinite;animation-delay:var(--d,0s)}
+.chispa:before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2.5px solid #ffd27a;opacity:0;animation:anillo 2.5s ease-out infinite;animation-delay:var(--d,0s)}
+.chispa:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle,#fff4d6aa,#f5b84144 40%,#0000 70%);animation:halo 2.5s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes ting{0%,72%,100%{transform:scale(1) rotate(0)}82%{transform:scale(1.35) rotate(45deg)}90%{transform:scale(.95) rotate(45deg)}}
+@keyframes anillo{0%,72%{opacity:0;transform:scale(.6)}76%{opacity:1}100%{opacity:0;transform:scale(3)}}
+@keyframes halo{0%,100%{opacity:.6}82%{opacity:1}}
+.chispa.cogida{pointer-events:none;animation:coge .35s var(--suave) forwards}
+@keyframes coge{to{transform:scale(.2);opacity:0}}
+.tenue{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,#fff6dccc,#f5b84155 45%,#0000 70%);pointer-events:none;animation:tenue 3s ease-in-out infinite}
+@keyframes tenue{50%{opacity:.35;transform:scale(.8)}}
+.en-lupa .tenue{background:radial-gradient(circle,#fff,#ffc24a 40%,#ef8a3c00 72%);animation:none;width:22px;height:22px;margin:-11px 0 0 -11px}
+.part{position:fixed;z-index:60;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle,#fff4d6,#f5b841 60%,#ef8a3c);pointer-events:none}
+.vuela-ch{position:fixed;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 0 8px #ef8a3c)}
+.vuela-ch svg{width:100%;height:100%}
+.donde #n-sub.salta{animation:cuentaSalta .5s var(--suave)}
+@keyframes cuentaSalta{40%{transform:scale(1.25);color:var(--orange)}}
+
+/* Lupa: mantener el dedo quieto */
+.lupa{position:absolute;z-index:8;width:150px;height:150px;border-radius:50%;overflow:hidden;pointer-events:none;background:#2a2440;box-shadow:0 0 0 3px #ffffffd9,0 0 0 4px #2e236333,0 18px 40px -12px #000c;transform:scale(.3);opacity:0;transition:transform .16s var(--suave),opacity .12s,box-shadow .2s}
+.lupa[hidden]{display:none}
+.lupa.abierta{transform:none;opacity:1}
+.lupa.cerca{box-shadow:0 0 0 4px var(--orange),0 0 0 7px #ef8a3c55,0 18px 40px -12px #000c}
+.lupa__in{position:absolute;left:0;top:0;transform-origin:0 0}
+.lupa__in .esc__mueve{animation:none!important}
+.lupa:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 40% at 30% 18%,#ffffff40,#0000 70%)}
+.lupa__mira{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-shadow:0 0 0 1.5px #fffc;z-index:2}
+.carga-lupa{position:absolute;z-index:8;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;background:conic-gradient(#fff calc(var(--p,0)*1turn),#0000 0);-webkit-mask:radial-gradient(circle,transparent 0 60%,#000 63%);mask:radial-gradient(circle,transparent 0 60%,#000 63%);filter:drop-shadow(0 1px 3px #0009)}
+.carga-lupa[hidden]{display:none}
+
+/* Chapas de los bordes: la otra cámara o foto de la misma tienda */
+.chapa{position:absolute;z-index:5;top:50%;display:flex;align-items:center;gap:6px;min-height:44px;max-width:44%;padding:0 12px;border:0;border-radius:var(--rp);background:#fffffff2;box-shadow:0 10px 26px -10px #0d0a1fcc;font:750 13px/1.1 var(--texto);color:var(--oscuro);transform:translateY(-50%);cursor:pointer;animation:aparece .35s var(--suave)}
+.chapa[hidden]{display:none}
+.chapa span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.chapa b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chapa small{display:block;font:650 9.5px/1.1 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--morado)}
+.chapa.izq{left:8px}
+.chapa.der{right:8px}
+.chapa.nueva{box-shadow:0 0 0 3px var(--orange),0 10px 26px -10px #0d0a1fcc;animation:chapaLlama 1.6s ease-in-out infinite}
+@keyframes chapaLlama{50%{box-shadow:0 0 0 6px #ef8a3c55,0 10px 26px -10px #0d0a1fcc}}
+
+/* Dualito 3D en la esquina del visor: el asistente que abre el archivo */
+.esc-dua{position:absolute;z-index:4;right:2px;bottom:34px;width:108px;height:124px;overflow:visible;pointer-events:none;filter:drop-shadow(0 10px 14px #1c183066);animation:aparece .45s var(--suave)}
+.esc-dua .dualito-robot{position:absolute;inset:0;width:100%!important;height:100%!important}.esc-dua canvas{width:100%!important;height:100%!important;display:block}
+.esc-dua[hidden]{display:none}
+.dice.en-esc{left:auto!important;right:14px;top:auto!important;bottom:166px!important;transform:none;max-width:min(74%,264px);z-index:6;--cola:78%;--colaY:24px}
+
+
+/* Nota de voz de Aitana (le llega al móvil de la agencia) */
+.nota-voz{position:absolute;z-index:5;left:50%;top:44%;width:min(300px,84%);transform:translate(-50%,-50%);display:grid;grid-template-columns:48px 1fr auto;grid-template-rows:auto auto;gap:6px 12px;align-items:center;padding:14px 16px;border-radius:var(--r2);background:#fff;box-shadow:0 20px 50px -18px #0d0a1fcc;animation:sube .45s var(--suave)}
+.nota-voz[hidden]{display:none}
+.nota-voz__av{grid-row:1/3;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#e9f0e6}
+.nota-voz__av img{width:150%;margin:-6% 0 0 -25%}
+.nota-voz b{grid-column:2/4;font:750 13px/1.2 var(--texto);color:#4f7350;letter-spacing:.02em}
+.nota-voz small{font:650 12px/1 var(--texto);color:var(--muted)}
+.onda-voz{display:flex;align-items:center;gap:3px;height:26px}
+.onda-voz i{flex:1;max-width:4px;border-radius:2px;background:var(--morado);height:30%;animation:voz 1s ease-in-out infinite;animation-delay:calc(var(--i)*-.13s)}
+@keyframes voz{50%{height:100%}}
+.panel.de-aitana .quien{color:#4f7350}
+
+/* Mapa del archivo de Dual&Co. */
+.mapa{position:absolute;inset:0;z-index:3;background:radial-gradient(70% 50% at 20% 0,#e4dafb,transparent),radial-gradient(60% 40% at 100% 100%,#fde3cf,transparent),#efeaf8;animation:aparece .35s var(--suave);overflow:hidden}
+.mapa[hidden]{display:none}
+.mapa__calles{position:absolute;inset:0;width:100%;height:100%}
+.mapa__tit{position:absolute;left:14px;top:12px;margin:0;display:flex;flex-direction:column;gap:2px}
+.mapa__tit b{font:750 19px/1.1 var(--titulo);color:var(--oscuro);letter-spacing:-.01em}
+.mapa__tit small{font:600 12px/1.2 var(--texto);color:var(--muted)}
+.punto{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}
+.punto i{width:20px;height:20px;border-radius:50%;background:#b9b2cc;box-shadow:0 0 0 4px #fff,0 6px 14px -4px #0008;transition:transform .2s var(--suave)}
+.punto em{position:absolute;top:40px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:var(--rp);background:#fff;font:700 11px/1.1 var(--texto);font-style:normal;color:var(--oscuro);white-space:nowrap;box-shadow:0 4px 10px -4px #2e236366}
+.punto.cerrado i{background:#cfc9dc}
+.punto.cerrado em{color:var(--muted)}
+.punto.sede i{background:var(--morado)}
+.punto.aitana i{background:#7fa36f}
+.punto.visto i{background:#3f7a45}
+.punto.activo i{background:var(--orange);animation:pulsoPunto 1.4s ease-in-out infinite}
+@keyframes pulsoPunto{50%{transform:scale(1.25);box-shadow:0 0 0 6px #fff,0 0 0 12px #ef8a3c44}}
+.punto.elegido i{transform:scale(1.25)}
+.mapa__ficha{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr;gap:3px;padding:12px 14px;border-radius:var(--r2);background:#fff;box-shadow:0 18px 40px -16px #2e236399;animation:sube .35s var(--suave)}
+.mapa__ficha[hidden]{display:none}
+.mapa__ficha b{font:750 17px/1.15 var(--titulo);color:var(--oscuro)}
+.mapa__ficha .tipo{font:650 12.5px/1.3 var(--texto);color:var(--morado)}
+.mapa__ficha .por{font:500 13px/1.35 var(--texto);color:#3b3650}
+.mapa__ficha .fuentes{font:600 11px/1.3 var(--texto);color:var(--muted)}
+.mapa__ficha .btn{margin-top:6px;justify-self:stretch}
+
+/* «¡Nuevo apaño!»: la tarjeta entra girando y luego se queda pequeña en una esquina */
+.ini-apano{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#2e2363b3;perspective:900px;pointer-events:none;transition:background .45s var(--suave)}
+.ini-apano[hidden]{display:none}
+.ini-apano__t{position:relative;width:min(270px,76%);aspect-ratio:3/3.4;transform-style:preserve-3d;transition:transform .55s var(--suave),width .55s var(--suave)}
+.ini-apano.entra .ini-apano__t{animation:tarjEntra .25s var(--suave) both,tarjGira .5s var(--suave) .2s both}
+@keyframes tarjEntra{from{transform:scale(.6);opacity:0}}
+@keyframes tarjGira{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.ini-apano__c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;border-radius:var(--r3);background:linear-gradient(150deg,#ffffffee,#ffffffc4 55%,#ffffffe6);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff8c,0 30px 60px -20px #000a;text-align:center}
+.ini-apano__n{font:800 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.ini-apano__tit{font:750 28px/1.05 var(--titulo);letter-spacing:-.02em;color:var(--oscuro)}
+.ini-apano__donde{font:600 13px/1.2 var(--texto);color:var(--muted)}
+.ini-apano__vale{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ini-apano__vale b{font-size:24px;letter-spacing:2px}
+.ini-apano__vale small{font:750 11px/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;color:var(--morado)}
+.ini-apano.peque{background:#0000;place-items:start start;padding:112px 0 0 10px}
+.ini-apano.peque .ini-apano__t{width:118px;aspect-ratio:auto;height:auto}
+.ini-apano.peque .ini-apano__c{position:relative;inset:auto;gap:3px;padding:9px 10px;border-radius:16px}
+.ini-apano.peque .ini-apano__tit{font-size:13px}
+.ini-apano.peque .ini-apano__n{font-size:9px;letter-spacing:.08em}
+.ini-apano.peque .ini-apano__donde{display:none}
+.ini-apano.peque .ini-apano__vale b{font-size:13px}
+.ini-apano.peque .ini-apano__vale small{display:none}
+
+/* Reto de un apaño: su valor, sus pistas y su foto (el resto es el reto del motor) */
+.reto-extra{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:360px}
+.reto-extra[hidden]{display:none}
+.reto-extra__fila{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.reto__vale{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:var(--rp);background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #ffffff40;color:#ffd27a;font:800 14px/1 var(--texto)}
+.reto__vale.baja{animation:valeBaja .6s var(--suave)}
+@keyframes valeBaja{30%{transform:scale(1.2);color:#ff9a8a}}
+.reto__pista{height:34px;padding:0 13px;border:0;border-radius:var(--rp);background:#fff;color:var(--oscuro);font:750 13px/1 var(--texto);cursor:pointer}
+.reto__pista.vista{background:#e9e2fb}
+.reto__pista:disabled{opacity:.45;cursor:default}
+.reto-extra__pista{margin:0;padding:9px 13px;border-radius:14px;background:#ffffff14;color:#fff;font:550 13.5px/1.35 var(--texto);text-align:center}
+.reto-extra__pista[hidden]{display:none}
+.foto-reto{position:relative;margin:0 auto;width:100%;max-width:340px;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -14px #000c}
+.foto-reto__img{display:block;width:100%;height:auto;max-height:170px;object-fit:cover}
+.foto-reto span{position:absolute;left:8px;bottom:8px;padding:3px 7px;border-radius:999px;background:#0006;color:#fff;font:650 9px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase}
+/* Juego de clasificar con fotos: cada carta es el recorte de la foto con su etiqueta */
+.jg-carta canvas{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 6px;border-radius:12px;box-shadow:0 8px 20px -10px #000a}
+.jg-carta.con-foto{padding:10px;font-size:14px}
+
+/* Final */
+.fin-card{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:radial-gradient(70% 50% at 30% 10%,#e4dafb,transparent),radial-gradient(60% 40% at 90% 100%,#fde3cf,transparent),#efeaf8;animation:aparece .45s var(--suave)}
+.fin-card[hidden]{display:none}
+.fin-card__n{margin:0;font:800 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--morado)}
+.fin-card h2{margin:0 0 6px;font:750 30px/1.05 var(--titulo);color:var(--oscuro);letter-spacing:-.02em}
+.fin-card__fila{margin:0;display:flex;align-items:baseline;gap:8px;padding:10px 18px;border-radius:var(--rp);background:#fff;box-shadow:0 10px 26px -14px #2e236399}
+.fin-card__fila b{font:800 20px/1 var(--texto);color:var(--oscuro)}
+.fin-card__fila span{font:600 13px/1 var(--texto);color:var(--muted)}
+.fin-card__pie{max-width:280px;margin:8px 0 0;font:550 13.5px/1.4 var(--texto);color:#3b3650}
+
+/* Portada: «Probar sin cámara» (modo de prueba) */
+.sin-camara{margin-top:4px}
+html.escritorio .sin-camara{display:none}
+
+@media (prefers-reduced-motion:reduce){.chispa svg,.chispa:before,.chispa:after,.tenue,.onda-voz i,.punto.activo i,.chapa.nueva{animation:none}.esc__mueve.kenburns,.esc__mueve.dolly{animation:none}}
+.esc-dua.en-mapa{top:4px;bottom:auto;right:0;width:84px;height:96px}
+.mapa__ficha{z-index:6}
+.dice.en-esc.en-mapa{top:62px!important;bottom:auto!important;right:86px}
+.dice.en-esc.en-mapa.lado-i:after{top:18px;bottom:auto}
+/* El reto a pantalla completa tapa la foto (en la Ruta va sobre la cámara oscura) */
+.con-esc .reto{background:linear-gradient(#1c1830ee,#1c1830f7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.con-esc:has(.reto:not([hidden])) .esc-dua,.con-esc:has(.reto:not([hidden])) .esc__marco{display:none}
