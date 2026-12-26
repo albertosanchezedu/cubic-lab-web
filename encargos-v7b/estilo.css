@@ -337,3 +337,32 @@ body[data-fmt=v] #resultado .marcador { right: 12px; top: auto; bottom: 30%; }
 #personajes.activa .zona { pointer-events: auto; cursor: pointer; }
 #personajes.activa { z-index: 4; }   /* las zonas pegadas a un personaje quedan encima de la capa de toques */
 @media (max-width: 379px) { body[data-fmt=v] { --fs: 15.5px; } }
+
+/* ---------- Apaño de sellos (componer un código por bloques) ---------- */
+.pz-sellos { justify-content: center; height: 100%; gap: 14px; }
+.tira { display: flex; gap: 6px; padding: 12px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -16px #2e2363aa; max-width: 100%; }
+.hueco-sello { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 52px; }
+.hueco-sello b { min-width: 52px; min-height: 48px; padding: 0 8px; display: grid; place-items: center; border-radius: 10px; border: 2px dashed #cdbdf0; font: 700 clamp(16px, 4.4vw, 24px)/1 ui-monospace, Menlo, monospace; color: var(--text); }
+.hueco-sello.lleno b { border-style: solid; border-color: var(--oscuro); background: #f3effc; }
+.hueco-sello.mal b { border-color: var(--rojo); background: #ffe9e4; }
+.hueco-sello span { font: 700 11.5px/1 var(--texto); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.sellos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sello { min-height: 52px; padding: 0 16px; border-radius: 12px; background: var(--oscuro); color: #fff; font: 700 clamp(16px, 4.4vw, 22px)/1 ui-monospace, Menlo, monospace; box-shadow: 0 8px 18px -8px #2e2363aa; transition: opacity .2s; }
+.sello.usado { opacity: .25; pointer-events: none; }
+/* ---------- Apaño de ubicación (Code 39 y estantería) ---------- */
+.pz-hueco { justify-content: center; height: 100%; gap: 12px; }
+.etq39 { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 18px 8px; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -14px #2e2363aa; }
+.b39 { display: flex; gap: 2px; height: 34px; } .b39 s { display: block; background: #1c1830; }
+.etq39 b { font: 700 20px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; color: var(--text); }
+.etq39 span { font: 600 11px/1 var(--texto); color: var(--muted); }
+.plano { display: flex; gap: 10px; width: 100%; justify-content: center; }
+.pasillo { flex: 1; max-width: 220px; padding: 8px; border-radius: 16px; background: #ffffffd0; box-shadow: 0 0 0 1px var(--line); }
+.pasillo h4 { margin: 0 0 6px; text-align: center; font: 750 13px/1 var(--texto); letter-spacing: .05em; text-transform: uppercase; color: var(--oscuro); }
+.estante { display: grid; grid-template-columns: 26px repeat(3, 1fr); align-items: center; gap: 4px; padding: 4px 0; border-bottom: 4px solid #b9a98f; }
+.estante em { font: 700 12px/1 var(--texto); font-style: normal; color: var(--muted); }
+.hq { min-height: 44px; border-radius: 8px; background: #e9dcc4; color: #6b5a3e; font: 700 13px/1 var(--texto); box-shadow: inset 0 -3px 0 #0001; }
+.hq.sel { background: var(--oscuro); color: #fff; }
+.hq.mal { background: var(--rojo); color: #fff; }
+/* En escritorio, sellos y estantería más grandes (la escena es ancha y sobra sitio) */
+body[data-fmt=h] .pz-sellos > *, body[data-fmt=h] .pz-hueco > * { zoom: 1.6; }
+@media (max-height: 800px) { body[data-fmt=h] .pz-sellos > *, body[data-fmt=h] .pz-hueco > * { zoom: 1.35; } }
