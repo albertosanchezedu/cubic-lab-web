@@ -250,7 +250,7 @@ body[data-fmt=v] #resultado .pose { left: 50%; }
 /* Cinta diagonal con el veredicto */
 #resultado .cinta { position: absolute; left: -10%; right: -10%; top: 16%; z-index: 2; padding: 12px 0; text-align: center; transform: rotate(-7deg); background: var(--oscuro); color: #fff; font: 800 clamp(24px, 5.5vw, 44px)/1 var(--titulo); letter-spacing: -.02em; box-shadow: 0 14px 30px -12px #0b0a10aa; animation: cinta .35s .1s cubic-bezier(.2,.9,.3,1) both; }
 #resultado.ok .cinta { background: linear-gradient(90deg, #6aa3d8, var(--oscuro) 30%, var(--oscuro) 70%, #e98a3c); }
-#resultado.mal .cinta { background: #3a2f55; color: #ffd9c2; }
+#resultado.mal .cinta { background: #15131c; color: #ffa457; }
 @keyframes cinta { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 #resultado .marcador { position: absolute; right: 5%; top: 40%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 18px; border-radius: var(--r2); background: #fff; color: var(--text); box-shadow: 0 20px 40px -12px #0b0a10aa; animation: entra .4s .25s both; }
 body[data-fmt=v] #resultado .marcador { right: 12px; top: auto; bottom: 30%; }
@@ -410,3 +410,9 @@ body[data-fmt=v] { --boc: 112px; }
 .pj.mal { box-shadow: inset 0 0 0 3px var(--rojo); }
 body[data-fmt=h] .pz-parejas .col { width: 300px; } body[data-fmt=h] .pj { min-height: 70px; font-size: 19px; }
 #bocadillo.apano .quien { padding-right: 10px; margin-right: 112px; }
+
+/* Tras acertar: la solución en grande, para ver el porqué */
+#resultado .porque { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: calc(16% + 70px); z-index: 2; max-width: 92%; padding: 10px 16px; border-radius: 14px; background: #faf6ee; color: #15131c; font: 700 clamp(13px, 3.4vw, 21px)/1.3 ui-monospace, Menlo, monospace; text-align: center; box-shadow: 0 0 0 2px #8fd0ff, 0 14px 30px -12px #000a; animation: aparece .3s .35s both; }
+.donde small { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.donde small .sep, #nPistas { display: none; }
+body[data-fmt=h] #resultado .porque { top: calc(16% + 100px); }
