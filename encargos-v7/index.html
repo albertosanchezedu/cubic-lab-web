@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15131c">
+<title>Modo Dualito · Encargo 01 · El palé en la acera</title>
+<link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-fmt="v">
+<div id="app">
+  <main id="escena" aria-label="Escena">
+    <div id="lienzo">
+      <img id="fondo" alt="" draggable="false">
+      <div id="personajes"></div>
+      <div id="zonas" aria-label="Escena: toca para investigar"></div>
+    </div>
+    <div id="velo" hidden></div>
+    <div id="juego" hidden></div>
+    <div id="resultado" hidden aria-live="polite"></div>
+
+    <section id="bocadillo" aria-live="polite">
+      <span id="etq" class="etq"></span>
+      <button id="verEnunciado" class="ver" hidden tabindex="-1" aria-hidden="true">Ver enunciado <span aria-hidden="true">⌄</span></button>
+      <div id="texto" class="dlg-texto"></div>
+      <span class="sigue" aria-hidden="true"></span>
+      <i class="colita" aria-hidden="true"></i>
+    </section>
+    <div id="hoja" hidden></div>
+
+    <div id="ficha" hidden role="dialog" aria-label="Pista encontrada"></div>
+    <div id="panel" hidden role="dialog"></div>
+    <div id="portadilla" hidden></div>
+    <div id="final" hidden></div>
+    <div id="fundido" aria-hidden="true"></div>
+    <span id="provisional" hidden>imágenes provisionales</span>
+  </main>
+
+  <nav id="barra" aria-label="Controles">
+    <button id="bCuaderno" class="icono" aria-label="Cuaderno de pistas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg>
+      <span class="insignia" id="insignia"><i class="moneda-ico"></i><b id="nMonedas">0</b></span>
+    </button>
+    <button id="bPista" class="icono pista" hidden aria-label="Pista">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+      <span class="insignia"><i class="moneda-ico"></i><b>1</b></span>
+    </button>
+    <button id="bPrincipal" class="principal">Siguiente</button>
+    <button id="bMenu" class="icono" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    </button>
+    <div id="menu" role="menu" hidden>
+      <button role="menuitemcheckbox" id="mSonido">Sonido</button>
+      <button role="menuitem" id="mPantalla">Pantalla completa</button>
+      <button role="menuitemcheckbox" id="mInstant">Texto instantáneo</button>
+      <button role="menuitem" id="mCuaderno" hidden>Cuaderno</button>
+    </div>
+  </nav>
+
+  <div id="cuaderno" hidden role="dialog" aria-modal="true" aria-labelledby="cTit"></div>
+
+  <div id="portada">
+    <div class="cara" aria-hidden="true"></div>
+    <p class="marca">Modo Dualito</p>
+    <h1 id="pTit">Encargo 01</h1>
+    <p class="sub" id="pSub"></p>
+    <button id="bEmpezar" class="ent">Empezar</button>
+    <button id="bDeCero" class="secundario" hidden>Empezar de cero</button>
+  </div>
+</div>
+<script src="dialogo.js"></script>
+<script src="qr.js"></script>
+<script src="escenario.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
