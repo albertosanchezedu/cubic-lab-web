@@ -542,6 +542,45 @@
         reintentar: () => { sel = null; pinta(); },
       };
     },
+    /* Sellos: se toca cada sello y cae en el primer hueco libre; tocando un hueco lleno, el sello vuelve. Un sello sobra. */
+    sellos(A, zona, cambia) {
+      const puesto = new Array(A.huecos.length).fill(null);
+      zona.innerHTML = `<div class="pz pz-sellos"><div class="tira">${A.huecos.map((h, i) => `<button class="hueco-sello" data-i="${i}" aria-label="${esc(h)}"><b></b><span>${esc(h)}</span></button>`).join('')}</div>
+        <p class="ayudita">Toca los sellos en orden. Uno sobra.</p>
+        <div class="sellos">${A.sellos.map(x => `<button class="sello" data-id="${x.id}">${esc(x.t)}</button>`).join('')}</div></div>`;
+      const pinta = () => {
+        zona.querySelectorAll('.hueco-sello').forEach((h, i) => { const x = A.sellos.find(z => z.id === puesto[i]); h.querySelector('b').textContent = x ? x.t : ''; h.classList.toggle('lleno', !!x); });
+        zona.querySelectorAll('.sello').forEach(b => b.classList.toggle('usado', puesto.includes(b.dataset.id)));
+        cambia(puesto.every(v => v != null));
+      };
+      zona.querySelectorAll('.sello').forEach(b => b.onclick = () => {
+        if (puesto.includes(b.dataset.id)) return;
+        const i = puesto.indexOf(null); if (i < 0) return;
+        puesto[i] = b.dataset.id; Sonido.efecto('tick'); zona.querySelectorAll('.hueco-sello')[i].classList.remove('mal'); pinta();
+      });
+      zona.querySelectorAll('.hueco-sello').forEach((h, i) => h.onclick = () => { if (puesto[i] == null) return; puesto[i] = null; h.classList.remove('mal'); Sonido.efecto('tick'); pinta(); });
+      pinta();
+      return {
+        listo: () => puesto.every(v => v != null),
+        comprobar: () => { let ok = true; zona.querySelectorAll('.hueco-sello').forEach((h, i) => { const mal = puesto[i] !== A.respuesta[i]; h.classList.toggle('mal', mal); if (mal) ok = false; }); return ok; },
+      };
+    },
+    /* Hueco: se lee la etiqueta de ubicación (Code 39) y se toca el hueco en la estantería */
+    hueco(A, zona, cambia) {
+      let sel = null;
+      const barras = '<i class="b39">' + Array.from({ length: 34 }, (_, k) => `<s style="width:${[1, 3, 1, 2][(k * 7 + 3) % 4]}px"></s>`).join('') + '</i>';
+      zona.innerHTML = `<div class="pz pz-hueco"><div class="etq39">${barras}<b>*${esc(A.codigo)}*</b><span>Pasillo · Estantería · Hueco</span></div>
+        <div class="plano">${A.pasillos.map(p => `<div class="pasillo"><h4>Pasillo ${esc(p)}</h4>${A.estanterias.map(e => `<div class="estante"><em>${esc(e)}</em>${A.huecosE.map(h => `<button class="hq" data-id="${esc(p + '-' + e + '-' + h)}" aria-label="Pasillo ${esc(p)}, estantería ${esc(e)}, hueco ${esc(h)}">${esc(h)}</button>`).join('')}</div>`).join('')}</div>`).join('')}</div></div>`;
+      zona.querySelectorAll('.hq').forEach(b => b.onclick = () => {
+        sel = b.dataset.id; Sonido.efecto('tick');
+        zona.querySelectorAll('.hq').forEach(x => { x.classList.toggle('sel', x === b); x.classList.remove('mal'); });
+        cambia(true);
+      });
+      return {
+        listo: () => sel != null,
+        comprobar: () => { const ok = sel === A.respuesta; const b = zona.querySelector('.hq.sel'); if (b) b.classList.toggle('mal', !ok); return ok; },
+      };
+    },
     ruedas(A, zona, cambia) {
       const v = new Array(A.ruedas).fill(0); let tocado = false;
       zona.innerHTML = `<div class="pz pz-ruedas"><div class="candado">${v.map((_, i) => `<div class="rueda" data-i="${i}">
