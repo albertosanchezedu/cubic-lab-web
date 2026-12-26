@@ -542,6 +542,44 @@
         reintentar: () => { sel = null; pinta(); },
       };
     },
+    /* Parejas: se toca una de la izquierda y luego su pareja de la derecha; tocando una ya unida, se suelta */
+    parejas(A, zona, cambia) {
+      const par = {}; let sel = null;
+      const cols = ['#8fd0ff', '#ffa457', '#b7e3a0', '#f5b8d0'];
+      zona.innerHTML = `<div class="pz pz-parejas"><div class="col">${A.izq.map(x => `<button class="pj izq" data-id="${x.id}">${esc(x.t)}</button>`).join('')}</div>
+        <div class="col">${A.dcha.map(x => `<button class="pj dcha" data-id="${x.id}">${esc(x.t)}</button>`).join('')}</div></div>`;
+      const pinta = () => {
+        const izqs = A.izq.map(x => x.id);
+        zona.querySelectorAll('.pj').forEach(b => {
+          const id = b.dataset.id, esI = b.classList.contains('izq');
+          const k = esI ? (par[id] ? izqs.indexOf(id) : -1) : izqs.findIndex(i => par[i] === id);
+          b.style.setProperty('--c', k >= 0 ? cols[izqs.indexOf(esI ? id : izqs.find(i => par[i] === id))] : 'transparent');
+          b.classList.toggle('unida', k >= 0); b.classList.toggle('sel', esI && sel === id);
+        });
+        cambia(Object.keys(par).length === A.izq.length);
+      };
+      zona.querySelectorAll('.pj.izq').forEach(b => b.onclick = () => {
+        const id = b.dataset.id; zona.querySelectorAll('.pj').forEach(x => x.classList.remove('mal'));
+        if (par[id]) delete par[id]; sel = id;
+        Sonido.efecto('tick'); pinta();
+      });
+      zona.querySelectorAll('.pj.dcha').forEach(b => b.onclick = () => {
+        const id = b.dataset.id; zona.querySelectorAll('.pj').forEach(x => x.classList.remove('mal'));
+        const ya = Object.keys(par).find(i => par[i] === id);
+        if (!sel) { if (ya) { delete par[ya]; Sonido.efecto('tick'); pinta(); } return; }
+        if (ya) delete par[ya];
+        par[sel] = id; sel = A.izq.map(x => x.id).find(i => !par[i]) || null; Sonido.efecto('tick'); pinta();
+      });
+      sel = A.izq[0].id; pinta();
+      return {
+        listo: () => Object.keys(par).length === A.izq.length,
+        comprobar: () => {
+          let ok = true;
+          A.izq.forEach(x => { const mal = par[x.id] !== A.respuesta[x.id]; if (mal) { ok = false; zona.querySelector(`.pj.izq[data-id="${x.id}"]`).classList.add('mal'); zona.querySelector(`.pj.dcha[data-id="${par[x.id]}"]`).classList.add('mal'); } });
+          return ok;
+        },
+      };
+    },
     /* Sellos: se toca cada sello y cae en el primer hueco libre; tocando un hueco lleno, el sello vuelve. Un sello sobra. */
     sellos(A, zona, cambia) {
       const puesto = new Array(A.huecos.length).fill(null);
