@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f0f8">
+<title>Modo Dualito · Encargo 01 · El palé en la acera</title>
+<link rel="preload" href="Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Bricolage-Grotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-fmt="v">
+<div class="fondo" aria-hidden="true"></div>
+<div id="app">
+  <!-- Barra de cristal, como en la Ruta -->
+  <header id="barra" class="cristal">
+    <span class="marca">Dualito <b>en Juego</b></span>
+    <div class="donde">
+      <b id="lugar">Encargo 01</b>
+      <span class="progreso" aria-hidden="true"><i id="progreso"></i></span>
+      <small><span id="nEncargo">Encargo 01</span> · ✦ <span id="nPistas">0/0</span></small>
+    </div>
+    <div class="mandos">
+      <button id="bSonido" class="redondo" aria-label="Sonido" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+      </button>
+      <button id="bPantalla" class="redondo" aria-label="Pantalla completa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- La escena, enmarcada como la cámara de la Ruta -->
+  <main id="escena" aria-label="Escena">
+    <div id="lienzo">
+      <img id="fondo" alt="" draggable="false">
+      <div id="zonas" aria-label="Escena: toca para investigar"></div>
+    </div>
+    <div id="personajes"></div>
+    <div id="velo" hidden></div>
+    <div id="juego" hidden></div>
+    <div id="resultado" hidden aria-live="polite"></div>
+    <div id="hoja" hidden></div>
+    <div id="ficha" hidden role="dialog" aria-label="Pista encontrada"></div>
+    <div id="panel" hidden role="dialog"></div>
+    <div id="portadilla" hidden></div>
+    <div id="final" hidden></div>
+    <div id="fundido" aria-hidden="true"></div>
+    <span id="provisional" hidden>imágenes provisionales</span>
+  </main>
+
+  <!-- Panel de diálogo de la Ruta: retrato · bocadillo · botones -->
+  <section id="dialogo" class="cristal">
+    <div id="retrato" class="fig" aria-hidden="true"><img id="retratoImg" alt=""><span id="azulejo" class="azulejo" hidden></span></div>
+    <div id="bocadillo" class="boc" aria-live="polite">
+      <p id="etq" class="quien"></p>
+      <button id="verEnunciado" class="ver" hidden tabindex="-1" aria-hidden="true">Ver enunciado <span aria-hidden="true">⌄</span></button>
+      <div id="texto" class="dlg-texto"></div>
+      <span class="sigue" aria-hidden="true"></span>
+    </div>
+    <div class="pasos">
+      <button id="bCuaderno" class="redondo" aria-label="Cuaderno de pistas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg>
+        <span class="insignia" id="insignia"><i class="moneda-ico"></i><b id="nMonedas">0</b></span>
+      </button>
+      <button id="bPista" class="redondo pista" hidden aria-label="Pista">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <span class="insignia"><i class="moneda-ico"></i><b>1</b></span>
+      </button>
+      <button id="bPrincipal" class="principal">Siguiente →</button>
+    </div>
+  </section>
+
+  <div id="cuaderno" hidden role="dialog" aria-modal="true" aria-labelledby="cTit"></div>
+
+  <div id="portada">
+    <div class="cara" aria-hidden="true"></div>
+    <p class="marca-grande">Dualito en Juego</p>
+    <h1 id="pTit">Encargo 01</h1>
+    <p class="sub" id="pSub"></p>
+    <button id="bEmpezar" class="ent">Empezar</button>
+    <button id="bDeCero" class="secundario" hidden>Empezar de cero</button>
+    <label class="interruptor"><input type="checkbox" id="mInstant"><span class="switch"><i></i></span> Texto sin animación</label>
+  </div>
+</div>
+<script src="dialogo.js"></script>
+<script src="qr.js"></script>
+<script src="escenario.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
