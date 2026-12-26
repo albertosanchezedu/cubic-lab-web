@@ -277,10 +277,13 @@ body[data-fmt=v] #resultado .marcador { right: 12px; top: auto; bottom: 30%; }
 #portada { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; color: #fff;
   padding: max(24px, var(--sa-t)) max(24px, var(--sa-r)) max(24px, var(--sa-b)) max(24px, var(--sa-l));
   background: radial-gradient(70% 45% at 10% 0, #9b7fe8, transparent 75%), radial-gradient(45% 30% at 100% 0, #ef8a3c80, transparent 75%), radial-gradient(70% 40% at 95% 100%, #a07be0, transparent 75%), var(--oscuro); }
-.cara { --w: 104px; display: inline-flex; align-items: center; justify-content: center; gap: 12%; width: var(--w); aspect-ratio: 1.5; border-radius: 99px; background: #17151c; box-shadow: 0 0 0 calc(var(--w) * .065) #f6f1e7, 0 10px 30px -8px #0008; flex: none; }
-.cara::before, .cara::after { content: ""; width: 11%; height: 40%; border-radius: 99px; background: #8fd0ff; box-shadow: 0 0 10px #8fd0ff; animation: parpadeo 5s infinite; }
-.cara::after { background: #ffa457; box-shadow: 0 0 10px #ffa457; }
-@keyframes parpadeo { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.cara { --w: 104px; display: inline-flex; align-items: center; justify-content: center; width: var(--w); aspect-ratio: 1.5; border-radius: 99px; background: #17151c; box-shadow: 0 0 0 calc(var(--w) * .065) #f6f1e7, 0 10px 30px -8px #0008; flex: none; overflow: hidden; font-size: calc(var(--w) / 150); }
+/* Los ojos de Dualito de la Ruta («Conectando con Dualito»): miran a todos lados y parpadean */
+.ojos { display: flex; gap: 30em; animation: mira 5.6s infinite cubic-bezier(.4,0,.2,1); }
+.ojos i { width: 18em; height: 40em; border-radius: 9em; background: #8fd0ff; box-shadow: 0 0 14em #8fd0ffaa; animation: parpadeo 3.1s infinite; }
+.ojos i + i { background: #ffa457; box-shadow: 0 0 14em #ffa457aa; }
+@keyframes parpadeo { 0%, 40%, 46%, 84%, 90%, 100% { transform: scaleY(1); } 43%, 87% { transform: scaleY(.08); } }
+@keyframes mira { 0%, 8% { transform: translate(0, 0); } 16%, 28% { transform: translate(-22em, -4em); } 36%, 46% { transform: translate(20em, -8em); } 54%, 64% { transform: translate(14em, 12em); } 72%, 82% { transform: translate(-16em, 10em); } 90%, 100% { transform: translate(0, 0); } }
 .marca-grande { margin: 14px 0 0; font: 750 26px/1 var(--titulo); letter-spacing: -.02em; background: linear-gradient(90deg, #9fd8ff, #fff 50%, #ffb070); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #portada h1 { margin: 18px 0 0; font: 800 clamp(44px, 12vw, 62px)/1 var(--titulo); letter-spacing: -.045em; }
 #portada .sub { margin: 4px 0 18px; font: 650 20px/1.2 var(--titulo); color: #e3d8fa; }

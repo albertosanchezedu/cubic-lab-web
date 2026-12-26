@@ -614,7 +614,7 @@
     return new Promise(() => {
       S.fin = true; guardar();
       const nota = (puntos() / maxPuntos * 10).toFixed(1).replace('.', ',');
-      final.innerHTML = `<div class="tarjeta"><div class="cara" aria-hidden="true"></div><span class="n">${esc(E.titulo)} · ${esc(E.subtitulo)}</span>
+      final.innerHTML = `<div class="tarjeta"><div class="cara" aria-hidden="true"><span class="ojos"><i></i><i></i></span></div><span class="n">${esc(E.titulo)} · ${esc(E.subtitulo)}</span>
         <h2>${esc(E.cierre.titulo)}</h2><p>${esc(E.cierre.texto)}</p>
         <div class="datos"><div><b>${puntos()}</b><span>de ${maxPuntos} puntos</span></div><div><b>${S.monedas.length}/${totalMonedas}</b><span>monedas</span></div><div><b>${S.pistas.length}/${totalPistas}</b><span>pistas</span></div></div>
         <p class="nota">Nota: ${nota} / 10</p></div>`;
