@@ -241,7 +241,7 @@
   function pintarBarra() {
     const ESC = E.ESCENAS[Math.min(S.escena, E.ESCENAS.length - 1)];
     $('#lugar').textContent = ESC ? ESC.sitio : E.titulo;
-    $('#nEncargo').textContent = E.titulo;
+    $('#nEncargo').textContent = (ESC && ESC.objetivo) || E.titulo;
     $('#nPistas').textContent = S.pistas.length + '/' + totalPistas;
     const k = S.fin ? 1 : (S.escena + (ESC ? Math.min(1, S.paso / ESC.guion.length) : 0)) / E.ESCENAS.length;
     $('#progreso').style.width = (k * 100).toFixed(1) + '%';
@@ -419,7 +419,7 @@
         const P = A.propone;
         if (ok) {
           const pts = Math.max(10, A.vale - 5 * S.fallos[id]); S.puntos[id] = pts; guardar();
-          await mostrarResultado(P, true, pts);
+          await mostrarResultado(P, true, pts, A.clave);
           decir(P, A.si);
           const sigue = () => {
             if (D.escribiendo) { D.avanzar(); return; }
@@ -450,12 +450,12 @@
     });
   }
 
-  function mostrarResultado(quien, ok, pts) {
+  function mostrarResultado(quien, ok, pts, clave) {
     return new Promise(res => {
       const r = imgPersonaje(quien, ok ? 'acierto' : 'fallo');
       resultado.className = ok ? 'ok' : 'mal';
       const tam = Math.max(0.6, Math.min(1, r.alto / 1600 * (r.escala || 1) / 0.9));   // Dualito sale más pequeño que los adultos
-      resultado.innerHTML = `<div class="cinta">${ok ? '¡Apaño resuelto!' : '¡Casi! Revisa'}</div><img class="pose" style="height:${(68 * tam).toFixed(1)}%" src="${r.src}" alt="${esc(E.PERSONAJES[quien].nombre)}">
+      resultado.innerHTML = `<div class="cinta">${ok ? '¡Apaño resuelto!' : '¡Casi! Revisa'}</div>${ok && clave ? `<div class="porque">${esc(clave)}</div>` : ''}<img class="pose" style="height:${(68 * tam).toFixed(1)}%" src="${r.src}" alt="${esc(E.PERSONAJES[quien].nombre)}">
         <div class="marcador">${ok ? `<b class="cuenta">+0</b><span>Total: <span class="total">${puntos() - pts}</span> / ${maxPuntos}</span>` : (pts ? `<b>−${pts} puntos</b><span>Casi. Prueba otra vez.</span>` : '<b>Casi</b><span>Prueba otra vez.</span>')}</div>`;
       if (ok && !reducir) { const c = el('div', 'confeti'); for (let i = 0; i < 22; i++) { const s = el('i'); s.style.left = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * .25 + 's'; s.style.background = i % 2 ? 'var(--azul)' : 'var(--naranja)'; c.appendChild(s); } resultado.appendChild(c); }
       resultado.hidden = false;

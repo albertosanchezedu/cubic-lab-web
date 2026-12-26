@@ -75,7 +75,7 @@
 
   /* ---------- Apaños (puzles). Puntos: 30, −5 por fallo, mínimo 10. Pistas: 1 moneda por nivel ---------- */
   const APANOS = {
-    a0: { n: 'Apaño 1', titulo: 'Cada cosa, su código', propone: 'dualito', vale: 30,
+    a0: { n: 'Apaño 1', titulo: 'Cada cosa, su código', propone: 'dualito', vale: 30, clave: 'Sudadera → GTIN-13 · Caja → GTIN-14 · Palé → SSCC',
       enunciado: 'Une cada cosa con su código: toca una y luego su pareja.',
       detalle: ['Cada nivel de envase lleva su código: la *unidad*, la *caja* y el *palé*.'],
       tipo: 'parejas',
@@ -87,7 +87,7 @@
         'El palé lleva matrícula: el SSCC.'],
       no: 'Alguna pareja no va. La que está en rojo, cámbiala.',
       si: '¡Eso es! Sudadera, GTIN-13. Caja, GTIN-14. Palé, SSCC.' },
-    a1: { n: 'Apaño 2', titulo: 'La etiqueta rota', propone: 'alberto', vale: 30,
+    a1: { n: 'Apaño 2', titulo: 'La etiqueta rota', propone: 'alberto', vale: 30, clave: '8 437612 300457',
       enunciado: 'Falta un número en mitad del GTIN-13. El de control sí se ve. ¿Cuál falta?',
       detalle: ['El último número (el 7) es el *dígito de control*. Si el código está bien, todo cuadra.',
         'De izquierda a derecha: ×1, ×3, ×1, ×3… Con el de control, la suma acaba en 0.'],
@@ -98,7 +98,7 @@
         '¿Qué número por 3 acaba en 1? 69 + 21 = 90.'],
       no: 'No cuadra. Suma las demás (con su ×1 o ×3) y busca qué falta para acabar en 0.',
       si: '¡Eso es! 3 × 7 = 21 y 69 + 21 = 90. El GTIN-13 es 8437612300457.' },
-    a2: { n: 'Apaño 3', titulo: 'Cuatro cajas en el muelle', propone: 'dualito', vale: 30,
+    a2: { n: 'Apaño 3', titulo: 'Cuatro cajas en el muelle', propone: 'dualito', vale: 30, clave: 'A y C → almacén · B y D → rechazo',
       enunciado: 'Toca cada caja y mándala al almacén o al rechazo.',
       detalle: ['Mira el *indicador* (el primer número) y el *dígito de control* (el último).',
         'Tablón: 1 = caja de 12 · 2 = caja de 24. La unidad es la del apaño 1.'],
@@ -115,7 +115,7 @@
         'Compara la caja D con la unidad: 843761230045. ¿Es el mismo producto?'],
       no: 'Las cajas en rojo están mal. Revisa el indicador y el dígito.',
       si: '¡Muelle limpio! A y C al almacén. B y D, al rechazo.' },
-    sellos: { n: 'Apaño 4', titulo: 'Los sellos del mozo', propone: 'dualito', vale: 30,
+    sellos: { n: 'Apaño 4', titulo: 'Los sellos del mozo', propone: 'dualito', vale: 30, clave: '1 · 843761230045 · 4',
       enunciado: 'Monta el GTIN-14 de la caja de 12 con los sellos. Uno sobra.',
       detalle: ['*GTIN-14* = *indicador* + las 12 primeras cifras del GTIN-13 + un dígito de control nuevo.',
         'Tablón: 1 = caja de 12. El dígito de control de la caja de 12 es 4.'],
@@ -128,7 +128,7 @@
         'El 7 es el control de la unidad. La caja lleva el suyo: 4.'],
       no: 'Revisa: indicador de la caja de 12, las 12 cifras y el control de la caja.',
       si: '¡Sellado! 1 · 843761230045 · 4 = 18437612300454.' },
-    a3: { n: 'Apaño 5', titulo: 'La etiqueta del palé', propone: 'aitana', vale: 30,
+    a3: { n: 'Apaño 5', titulo: 'La etiqueta del palé', propone: 'aitana', vale: 30, clave: '10 cajas × 12 = 120 → faltan 24',
       enunciado: 'Aitana pidió 144 sudaderas. ¿Cuántas faltan en el palé?',
       detalle: ['La etiqueta no dice sudaderas: dice *cajas* y *qué caja* es.',
         'Busca cuántas cajas llegan y de cuántas sudaderas es cada una (el tablón de Bobina).'],
@@ -139,7 +139,7 @@
         'Llegan 10 cajas × 12 = 120 sudaderas. ¿Cuántas faltan hasta 144?'],
       no: 'Revisa: cajas que llegan × sudaderas por caja, y compáralo con 144.',
       si: '¡Eso es! Llegan 10 cajas de 12. Faltan 2 cajas: 24 sudaderas.' },
-    a4: { n: 'Apaño 6', titulo: 'La matrícula del palé', propone: 'dualito', vale: 30,
+    a4: { n: 'Apaño 6', titulo: 'La matrícula del palé', propone: 'dualito', vale: 30, clave: '(00) 08437612000000412 → 6',
       enunciado: 'El último número del SSCC se ha borrado. ¿Cuál es?',
       detalle: ['El *SSCC* (00) es la matrícula del palé: 18 cifras. La última es de control.',
         'Mismo truco, pero empezando por la *derecha*: la cifra de al lado del hueco va ×3, la siguiente ×1…'],
@@ -150,7 +150,7 @@
         '¿Cuánto falta de 74 a 80?'],
       no: 'Revisa: empieza por la derecha con ×3 y alterna.',
       si: '¡Eso es! 74 hasta 80: 6. El palé es el nuestro: 084376120000004126.' },
-    hueco: { n: 'Apaño 7', titulo: 'El hueco de la trastienda', propone: 'aitana', vale: 30,
+    hueco: { n: 'Apaño 7', titulo: 'El hueco de la trastienda', propone: 'aitana', vale: 30, clave: '*B-02-03* → pasillo B · est. 02 · hueco 03',
       enunciado: 'Las 10 cajas van a la ubicación de la etiqueta. Toca el hueco.',
       detalle: ['Las ubicaciones van en *Code 39*: pasillo, estantería y hueco, entre dos *asteriscos*.',
         'Los asteriscos solo dicen al lector dónde empieza y dónde acaba.'],
@@ -159,7 +159,7 @@
       pistas: ['La primera letra es el pasillo.', 'Después, la estantería: 02.', 'Pasillo B, estantería 02, hueco 03.'],
       no: 'Ese no. Lee por orden: pasillo, estantería y hueco.',
       si: '¡Ubicado! Pasillo B, estantería 02, hueco 03.' },
-    candado: { n: 'Candado final', titulo: 'El candado del encargo', propone: 'alberto', vale: 30,
+    candado: { n: 'Candado final', titulo: 'El candado del encargo', propone: 'alberto', vale: 30, clave: '10 · 24 → 1024',
       enunciado: 'Gira las ruedas: cajas que llegan y sudaderas que faltan.',
       detalle: ['Primero, las cajas que llegan a Distrito Cero.', 'Después, las sudaderas que faltan. Uno detrás de otro.'],
       fotos: ['ESC_det_etiqueta_pale'],
@@ -178,7 +178,7 @@
   const ir = destino => ({ ir: destino });
 
   const ESCENAS = [
-    { id: 'acera', fondo: 'dc_acera', sitio: 'Distrito Cero',
+    { id: 'acera', objetivo: '¿Firma Aitana el palé?', fondo: 'dc_acera', sitio: 'Distrito Cero',
       encuadre: { v: 1 }, escala: { v: 0.92 },
       personajes: [   // el repartidor habla desde el panel
         { id: 'alberto', h: [88, 100], v: [91, 100] },
@@ -205,7 +205,7 @@
         di('repartidor', 'neutro', 'Cinco minutos. Ni uno más.'),
         ir('Hilván')] },
 
-    { id: 'hilvan', fondo: 'hilvan_tienda', sitio: 'Hilván',
+    { id: 'hilvan', objetivo: 'Saca el número que falta', fondo: 'hilvan_tienda', sitio: 'Hilván',
       encuadre: { v: 0.6 },
       personajes: [   // la dependienta habla desde el panel
         { id: 'alberto', h: [13, 100], v: [84, 100] },
@@ -232,7 +232,7 @@
         di('dualito', 'senala', '¡En Bobina! Allí escanean cajas.'),
         ir('Bobina')] },
 
-    { id: 'bobina', fondo: 'bobina_muelle', sitio: 'Bobina',
+    { id: 'bobina', objetivo: 'Revisa las cajas del muelle', fondo: 'bobina_muelle', sitio: 'Bobina',
       encuadre: { v: 0.4 },
       personajes: [   // el mozo habla desde el panel
         { id: 'alberto', h: [12, 100], v: [17, 100] },
@@ -258,7 +258,7 @@
         di('alberto', 'senala', 'Volvemos. El repartidor no espera.'),
         ir('Distrito Cero')] },
 
-    { id: 'acera2', fondo: 'dc_acera', sitio: 'Distrito Cero',
+    { id: 'acera2', objetivo: '¿Cuadra el palé con el pedido?', fondo: 'dc_acera', sitio: 'Distrito Cero',
       encuadre: { v: 1 }, escala: { v: 0.92 },
       personajes: [
         { id: 'alberto', h: [88, 100], v: [91, 100] },
